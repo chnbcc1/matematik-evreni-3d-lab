@@ -1,0 +1,20 @@
+name: Offline Three.js runtime
+on:
+  push:
+    branches: [threejs-img2obj]
+    paths: ['.github/workflows/offline-three.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  runtime:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          npm install --prefix /tmp/engine --ignore-scripts --no-audit three@0.180.0
+          mkdir -p vendor/three
+          cp -r /tmp/engine/node_modules/three/build /tmp/engine/node_modules/three/examples /tmp/engine/node_modules/three/LICENSE vendor/three/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-three-0180
+          path: vendor/
