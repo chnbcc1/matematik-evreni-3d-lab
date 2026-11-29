@@ -1,0 +1,34 @@
+name: Forest real tree models
+on:
+  push:
+    branches: [threejs-img2obj]
+    paths: ['.github/workflows/forest-models.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,json,pathlib,hashlib,concurrent.futures
+          def get(url):
+              return urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'MatematikEvreniForestLab/1.0 educational game'}),timeout=45).read()
+          def download(p,obj):
+              data=get(obj['url'])
+              assert hashlib.md5(data).hexdigest()==obj['md5']
+              p.parent.mkdir(parents=True,exist_ok=True); p.write_bytes(data)
+          def fetch(asset):
+              j=json.loads(get('https://api.polyhaven.com/files/'+asset))['gltf']['1k']['gltf']
+              root=pathlib.Path('art')/asset
+              download(root/'model.gltf',j)
+              with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+                  list(ex.map(lambda kv:download(root/kv[0],kv[1]),j['include'].items()))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
+              list(ex.map(fetch,['tree_small_02','pine_tree_01','fir_tree_01']))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cc0-real-tree-models
+          path: art/
