@@ -1,0 +1,26 @@
+name: Quaternius animation source retrieval
+on:
+  push:
+    branches: [threejs-img2obj]
+    paths: ['.github/workflows/animation-source.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch pinned CC0 animation library
+        run: |
+          mkdir -p motion-source
+          base=https://raw.githubusercontent.com/J-Ponzo/gltf-universal-animation-library/e24c23cf2a1323488a3faa226ea7ea21f644b73e
+          for f in AnimationLibrary_Godot_Standard.gltf AnimationLibrary_Godot_Standard.bin; do
+            curl --fail --location --retry 2 "$base/glTF/$f" -o "motion-source/$f"
+          done
+          curl --fail --location "$base/LICENSE" -o motion-source/LICENSE
+          curl --fail --location "$base/README.md" -o motion-source/SOURCE-README.md
+          python -c 'import json; j=json.load(open("motion-source/AnimationLibrary_Godot_Standard.gltf")); print([a.get("name") for a in j["animations"]])'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quaternius-ual-standard
+          path: motion-source/
