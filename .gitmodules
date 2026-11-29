@@ -1,0 +1,3 @@
+[submodule "vendor/img2obj"]
+	path = vendor/img2obj
+	url = https://github.com/vinhhien112/img2obj.git
