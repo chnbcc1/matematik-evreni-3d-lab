@@ -1,0 +1,37 @@
+name: CC0 forest art retrieval
+on:
+  push:
+    branches: [threejs-img2obj]
+    paths: ['.github/workflows/forest-art.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  art:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download CC0 textures and tree metadata
+        run: |
+          mkdir -p art
+          python - <<'PY'
+          import urllib.request,json,pathlib,concurrent.futures
+          def get(url):
+              return urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'MatematikEvreniForestLab/1.0 (educational game)'}),timeout=30).read()
+          def fetch(asset):
+              try:
+                  j=json.loads(get('https://api.polyhaven.com/files/'+asset))
+                  pathlib.Path('art/'+asset+'.json').write_text(json.dumps(j))
+                  for key,folder in j.items():
+                      if key.lower() not in ('diff','nor_gl','rough','arm','ao'):continue
+                      options=folder.get('1k',{})
+                      item=options.get('jpg') or options.get('png')
+                      if item and item.get('url'):
+                          ext='jpg' if options.get('jpg') else 'png'
+                          pathlib.Path('art/'+asset+'_'+key+'.'+ext).write_bytes(get(item['url']))
+              except Exception as e:print(asset,e)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as p:list(p.map(fetch,['pine_bark','forest_leaves_02','forest_floor','forest_ground_05','rock_boulder_cracked','pine_tree_01','fir_tree_01','tree_small_02','rock_moss_set_01']))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cc0-forest-art
+          path: art/
