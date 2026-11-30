@@ -22,7 +22,7 @@ public static class ForestLabBuilder {
   RenderSettings.ambientMode=AmbientMode.Trilight;RenderSettings.ambientSkyColor=new Color(.72f,.8f,.68f);RenderSettings.ambientEquatorColor=new Color(.49f,.55f,.42f);RenderSettings.ambientGroundColor=new Color(.28f,.24f,.17f);
   RenderSettings.fog=true;RenderSettings.fogMode=FogMode.Exponential;RenderSettings.fogDensity=.038f;RenderSettings.fogColor=new Color(.55f,.63f,.51f);
   var light=new GameObject("Gunes").AddComponent<Light>();light.type=LightType.Directional;light.color=new Color(1,.86f,.65f);light.intensity=1.6f;light.shadows=LightShadows.Soft;light.transform.rotation=Quaternion.Euler(51,-135,0);RenderSettings.sun=light;
-  var env=Spawn("forest.glb","Orman");foreach(var v in env.GetComponentsInChildren<Renderer>()){v.shadowCastingMode=ShadowCastingMode.Off;v.receiveShadows=true;}
+  var env=new GameObject("Orman");int count=0;foreach(var path in System.IO.Directory.GetFiles(Models,"forest-*.glb")){var part=Spawn(System.IO.Path.GetFileName(path),"Orman bolumu "+count++);part.transform.SetParent(env.transform,false);}if(count==0)throw new Exception("Orman GLB bolumleri eksik");foreach(var v in env.GetComponentsInChildren<Renderer>()){v.shadowCastingMode=ShadowCastingMode.Off;v.receiveShadows=true;}
   var erdem=Character("erdem-balanced.glb","Erdem",1.7f);var ciko=Character("ciko-balanced.glb","Ciko",.6f);
   var cam=new GameObject("Takip kamerasi").AddComponent<Camera>();cam.tag="MainCamera";cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=RenderSettings.fogColor;cam.fieldOfView=48;cam.nearClipPlane=.05f;cam.farClipPlane=100;cam.allowHDR=false;cam.transform.position=new Vector3(0,2.85f,-5.6f);cam.transform.LookAt(Vector3.up*1.05f);
   cam.gameObject.AddComponent<AudioListener>();

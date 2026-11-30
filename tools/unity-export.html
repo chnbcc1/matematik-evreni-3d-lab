@@ -18,8 +18,9 @@ window.exportForest=async function(){
  for(let i=0;i<o.count;i++){o.getMatrixAt(i,mat4);const x=mat4.elements[12],z=mat4.elements[14],d=Math.abs(x-f.pathCenter(z));const q=hash(x,z);const rate=flower?(d<5?.48:.18):crown?.32:plant?(d<5?.42:.16):small?.23:1;if(q>=rate)continue;if(Math.abs(z)>37||Math.abs(x)>30)continue;const key=Math.floor(x/10)+'_'+Math.floor(z/10);if(o.instanceColor)o.getColorAt(i,col);else col.copy(white);const g=geometry(o.geometry,mat4,col);if(!buckets.has(key))buckets.set(key,[]);buckets.get(key).push(g);}
  for(const [key,gs] of buckets){const merged=mergeGeometries(gs,false);if(!merged)throw Error('Merge failed '+name);add(name+' '+key,merged,mat);for(const g of gs)g.dispose();}
  }
- const data=await new GLTFExporter().parseAsync(out,{binary:true,maxTextureSize:1024,onlyVisible:true});
- const blob=new Blob([data],{type:'model/gltf-binary'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='forest.glb';a.click();
- return {stats,collision:{trunks:f.trunks.map(v=>({...v,x:-v.x})),rocks:f.solidRocks.map(v=>({...v,x:-v.x})),halfWidth:f.halfWidth}};
+ const sections=[];let group=new T.Scene(),size=0;const files=[];
+ for(const mesh of [...out.children]){const g=mesh.geometry,bytes=Object.values(g.attributes).reduce((n,a)=>n+a.array.byteLength,0)+g.index.array.byteLength;if(size+bytes>36*1024*1024&&group.children.length){sections.push(group);group=new T.Scene();size=0;}group.add(mesh);size+=bytes;}if(group.children.length)sections.push(group);
+ for(let i=0;i<sections.length;i++){const data=await new GLTFExporter().parseAsync(sections[i],{binary:true,maxTextureSize:1024,onlyVisible:true});if(data.byteLength>=95*1024*1024)throw Error('Section too large');const a=new Uint8Array(data);let s='';for(let k=0;k<a.length;k+=32768)s+=String.fromCharCode(...a.subarray(k,k+32768));files.push({name:'forest-'+i+'.glb',data:btoa(s)});}
+ return {files,stats,collision:{trunks:f.trunks.map(v=>({...v,x:-v.x})),rocks:f.solidRocks.map(v=>({...v,x:-v.x})),halfWidth:f.halfWidth}};
 };
 </script>
