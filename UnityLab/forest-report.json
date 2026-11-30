@@ -1,0 +1,1919 @@
+{
+  "groups": [
+    {
+      "name": "Zemin ve patika",
+      "triangles": 38088
+    },
+    {
+      "name": "Zemin ve patika",
+      "triangles": 1120
+    },
+    {
+      "name": "Bağlantılı gövdeler ve dallar",
+      "triangles": 322784
+    },
+    {
+      "name": "Yakın geniş yaprak sürgünleri 0,-2 0_-3",
+      "triangles": 24128
+    },
+    {
+      "name": "Yakın geniş yaprak sürgünleri 0,-2 0_-2",
+      "triangles": 7904
+    },
+    {
+      "name": "Yakın geniş yaprak sürgünleri 0,-2 1_-3",
+      "triangles": 832
+    },
+    {
+      "name": "Yakın geniş yaprak sürgünleri 0,-2 1_-2",
+      "triangles": 2080
+    },
+    {
+      "name": "Yakın geniş yaprak sürgünleri -1,-2 -2_-3",
+      "triangles": 3328
+    },
+    {
+      "name": "Yakın geniş yaprak sürgünleri -1,-2 -1_-3",
+      "triangles": 12480
+    },
+    {
+      "name": "Yakın geniş yaprak sürgünleri -1,-2 -1_-2",
+      "triangles": 1248
+    },
+    {
+      "name": "Yakın geniş yaprak sürgünleri -1,-1 -1_-1",
+      "triangles": 20384
+    },
+    {
+      "name": "Yakın geniş yaprak sürgünleri -1,-1 -2_-1",
+      "triangles": 9152
+    },
+    {
+      "name": "Yakın geniş yaprak sürgünleri -1,-1 -1_-2",
+      "triangles": 13728
+    },
+    {
+      "name": "Yakın geniş yaprak sürgünleri -1,-1 -2_-2",
+      "triangles": 9984
+    },
+    {
+      "name": "Yakın geniş yaprak sürgünleri 0,-1 0_-2",
+      "triangles": 17888
+    },
+    {
+      "name": "Yakın geniş yaprak sürgünleri 0,-1 0_-1",
+      "triangles": 26208
+    },
+    {
+      "name": "Yakın geniş yaprak sürgünleri 0,-1 1_-1",
+      "triangles": 6240
+    },
+    {
+      "name": "Yakın geniş yaprak sürgünleri 0,-1 1_-2",
+      "triangles": 5408
+    },
+    {
+      "name": "Yakın geniş yaprak sürgünleri 0,0 0_1",
+      "triangles": 15392
+    },
+    {
+      "name": "Yakın geniş yaprak sürgünleri 0,0 1_1",
+      "triangles": 5824
+    },
+    {
+      "name": "Yakın geniş yaprak sürgünleri 0,0 0_0",
+      "triangles": 20800
+    },
+    {
+      "name": "Yakın geniş yaprak sürgünleri 0,0 1_0",
+      "triangles": 7488
+    },
+    {
+      "name": "Yakın geniş yaprak sürgünleri 0,1 1_1",
+      "triangles": 1248
+    },
+    {
+      "name": "Yakın geniş yaprak sürgünleri 0,1 0_1",
+      "triangles": 2080
+    },
+    {
+      "name": "Yakın geniş yaprak sürgünleri 0,1 0_2",
+      "triangles": 13728
+    },
+    {
+      "name": "Yakın geniş yaprak sürgünleri 0,1 1_2",
+      "triangles": 6656
+    },
+    {
+      "name": "Yakın geniş yaprak sürgünleri -1,0 -1_1",
+      "triangles": 18304
+    },
+    {
+      "name": "Yakın geniş yaprak sürgünleri -1,0 -2_1",
+      "triangles": 4992
+    },
+    {
+      "name": "Yakın geniş yaprak sürgünleri -1,0 -2_0",
+      "triangles": 12480
+    },
+    {
+      "name": "Yakın geniş yaprak sürgünleri -1,0 -1_0",
+      "triangles": 22880
+    },
+    {
+      "name": "Yakın geniş yaprak sürgünleri -1,1 -1_2",
+      "triangles": 14560
+    },
+    {
+      "name": "Yakın geniş yaprak sürgünleri -1,1 -1_1",
+      "triangles": 5824
+    },
+    {
+      "name": "Yakın geniş yaprak sürgünleri -1,1 -2_1",
+      "triangles": 416
+    },
+    {
+      "name": "Yakın geniş yaprak sürgünleri -1,1 -2_2",
+      "triangles": 832
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri 0,1 1_2",
+      "triangles": 1320
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri 0,1 0_2",
+      "triangles": 720
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri 0,1 0_3",
+      "triangles": 1440
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri 0,1 1_1",
+      "triangles": 240
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri 0,1 1_3",
+      "triangles": 1200
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri -1,1 -2_2",
+      "triangles": 1560
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri -1,1 -1_2",
+      "triangles": 600
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri -1,1 -2_1",
+      "triangles": 360
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri -1,1 -2_3",
+      "triangles": 840
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri -1,1 -1_3",
+      "triangles": 480
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri -1,0 -2_1",
+      "triangles": 1200
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri -1,0 -2_0",
+      "triangles": 840
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri -1,-2 -2_-3",
+      "triangles": 2520
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri -1,-2 -1_-4",
+      "triangles": 600
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri -1,-2 -1_-3",
+      "triangles": 240
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri -1,-2 -2_-2",
+      "triangles": 240
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri -1,-2 -2_-4",
+      "triangles": 600
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri -2,-2 -2_-3",
+      "triangles": 120
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri -2,-2 -3_-3",
+      "triangles": 1560
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri -2,-2 -3_-2",
+      "triangles": 120
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri -2,-2 -2_-4",
+      "triangles": 120
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri -2,-2 -3_-4",
+      "triangles": 240
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri -1,-1 -2_-1",
+      "triangles": 1320
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri -1,-1 -2_-2",
+      "triangles": 1200
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri -2,-1 -2_-1",
+      "triangles": 120
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri -2,-1 -3_-1",
+      "triangles": 360
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri -2,-1 -3_-2",
+      "triangles": 240
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri 0,-2 1_-3",
+      "triangles": 1800
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri 0,-2 0_-3",
+      "triangles": 720
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri 0,-2 0_-4",
+      "triangles": 480
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri 0,-2 1_-2",
+      "triangles": 360
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri 0,-2 1_-4",
+      "triangles": 600
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri 0,0 1_1",
+      "triangles": 480
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri 0,0 1_0",
+      "triangles": 1200
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri 0,-1 1_-1",
+      "triangles": 1320
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri 0,-1 1_-2",
+      "triangles": 1560
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri -2,1 -3_2",
+      "triangles": 1440
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri -2,1 -3_3",
+      "triangles": 240
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri -2,1 -2_2",
+      "triangles": 120
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri -2,0 -2_1",
+      "triangles": 120
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri -2,0 -3_0",
+      "triangles": 600
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri 1,-1 1_-2",
+      "triangles": 360
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri 1,-1 2_-1",
+      "triangles": 480
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri 1,-1 2_-2",
+      "triangles": 120
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri 1,0 1_1",
+      "triangles": 120
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri 1,0 2_1",
+      "triangles": 240
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri 1,1 1_2",
+      "triangles": 480
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri 1,1 1_3",
+      "triangles": 120
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri 1,1 2_2",
+      "triangles": 120
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri 1,1 2_3",
+      "triangles": 360
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri 1,1 2_1",
+      "triangles": 120
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri 0,-3 0_-4",
+      "triangles": 120
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri -2,-3 -3_-4",
+      "triangles": 120
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri -2,2 -2_3",
+      "triangles": 120
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri 0,2 1_3",
+      "triangles": 360
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri 0,2 0_3",
+      "triangles": 120
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri 1,-2 1_-3",
+      "triangles": 720
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri 1,-2 2_-4",
+      "triangles": 360
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri 1,-2 2_-3",
+      "triangles": 1200
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri 1,-2 2_-2",
+      "triangles": 120
+    },
+    {
+      "name": "Uzak geniş yaprak sürgünleri 1,-2 1_-4",
+      "triangles": 120
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri -1,0 -1_0",
+      "triangles": 882
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri -1,0 -1_1",
+      "triangles": 854
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri -1,0 -2_1",
+      "triangles": 14
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 0,-2 1_-3",
+      "triangles": 336
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 0,-2 0_-3",
+      "triangles": 70
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 0,-2 1_-4",
+      "triangles": 140
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 0,-2 0_-4",
+      "triangles": 56
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 0,-2 0_-2",
+      "triangles": 196
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 0,1 1_2",
+      "triangles": 266
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 0,1 1_1",
+      "triangles": 28
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 0,1 1_3",
+      "triangles": 42
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 0,1 0_2",
+      "triangles": 294
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 0,1 0_1",
+      "triangles": 56
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri -1,-1 -2_-1",
+      "triangles": 42
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri -1,-1 -1_-2",
+      "triangles": 448
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri -1,-1 -1_-1",
+      "triangles": 770
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri -1,-1 -2_-2",
+      "triangles": 28
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri -1,-2 -1_-3",
+      "triangles": 1246
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri -1,-2 -2_-3",
+      "triangles": 112
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri -1,-2 -1_-4",
+      "triangles": 56
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri -1,-2 -2_-4",
+      "triangles": 84
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri -1,-2 -1_-2",
+      "triangles": 182
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 0,0 1_0",
+      "triangles": 252
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 0,0 0_0",
+      "triangles": 1456
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 0,0 1_1",
+      "triangles": 84
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 0,0 0_1",
+      "triangles": 938
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 0,-1 0_-1",
+      "triangles": 336
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 0,-1 0_-2",
+      "triangles": 574
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 0,-1 1_-2",
+      "triangles": 56
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 0,-1 1_-1",
+      "triangles": 14
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri -1,1 -2_2",
+      "triangles": 210
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri -1,1 -2_3",
+      "triangles": 70
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri -1,1 -1_2",
+      "triangles": 630
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri -1,1 -1_3",
+      "triangles": 210
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri -1,1 -2_1",
+      "triangles": 14
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 1,-2 1_-3",
+      "triangles": 28
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 1,-2 2_-3",
+      "triangles": 42
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 1,-2 2_-4",
+      "triangles": 70
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 1,-2 1_-2",
+      "triangles": 14
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 1,-2 1_-4",
+      "triangles": 28
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 1,1 2_2",
+      "triangles": 84
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 1,1 1_2",
+      "triangles": 70
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 1,1 2_3",
+      "triangles": 70
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 1,1 1_3",
+      "triangles": 28
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 0,2 0_3",
+      "triangles": 42
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 0,2 1_3",
+      "triangles": 28
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri -1,2 -1_3",
+      "triangles": 28
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri -1,2 -2_3",
+      "triangles": 14
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri -2,-2 -3_-3",
+      "triangles": 154
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri -2,-2 -2_-3",
+      "triangles": 14
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri -2,-2 -2_-2",
+      "triangles": 14
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 0,-3 0_-4",
+      "triangles": 56
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 0,-3 1_-4",
+      "triangles": 56
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 1,0 2_1",
+      "triangles": 56
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 1,0 1_1",
+      "triangles": 56
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 1,0 1_0",
+      "triangles": 42
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 1,0 2_0",
+      "triangles": 98
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri -2,1 -3_3",
+      "triangles": 196
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri -2,1 -3_1",
+      "triangles": 28
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri -2,1 -3_2",
+      "triangles": 126
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri -2,1 -2_3",
+      "triangles": 14
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 1,-1 2_-2",
+      "triangles": 182
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 1,-1 1_-2",
+      "triangles": 70
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 1,-1 2_-1",
+      "triangles": 14
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 1,-1 1_-1",
+      "triangles": 14
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri -2,-1 -2_-2",
+      "triangles": 56
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri -2,-1 -3_-2",
+      "triangles": 168
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri -2,-1 -3_-1",
+      "triangles": 84
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri -2,0 -3_1",
+      "triangles": 126
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 1,-3 2_-4",
+      "triangles": 84
+    },
+    {
+      "name": "Temiz iğne yaprak sürgünleri 1,-3 1_-4",
+      "triangles": 28
+    },
+    {
+      "name": "Kayalar -1_1",
+      "triangles": 18000
+    },
+    {
+      "name": "Kayalar -1_-2",
+      "triangles": 23760
+    },
+    {
+      "name": "Kayalar -1_-3",
+      "triangles": 18720
+    },
+    {
+      "name": "Kayalar 0_-1",
+      "triangles": 16560
+    },
+    {
+      "name": "Kayalar 0_-3",
+      "triangles": 14400
+    },
+    {
+      "name": "Kayalar 0_-2",
+      "triangles": 15120
+    },
+    {
+      "name": "Kayalar 0_0",
+      "triangles": 10080
+    },
+    {
+      "name": "Kayalar -1_2",
+      "triangles": 15120
+    },
+    {
+      "name": "Kayalar 0_2",
+      "triangles": 10800
+    },
+    {
+      "name": "Kayalar 0_1",
+      "triangles": 16560
+    },
+    {
+      "name": "Kayalar -1_0",
+      "triangles": 11520
+    },
+    {
+      "name": "Kayalar -1_-1",
+      "triangles": 16560
+    },
+    {
+      "name": "Yosun -1_1",
+      "triangles": 14400
+    },
+    {
+      "name": "Yosun 0_-1",
+      "triangles": 10080
+    },
+    {
+      "name": "Yosun -1_-2",
+      "triangles": 16560
+    },
+    {
+      "name": "Yosun 0_-3",
+      "triangles": 9360
+    },
+    {
+      "name": "Yosun 0_-2",
+      "triangles": 9360
+    },
+    {
+      "name": "Yosun -1_-3",
+      "triangles": 12240
+    },
+    {
+      "name": "Yosun 0_0",
+      "triangles": 7920
+    },
+    {
+      "name": "Yosun -1_2",
+      "triangles": 12960
+    },
+    {
+      "name": "Yosun 0_1",
+      "triangles": 13680
+    },
+    {
+      "name": "Yosun -1_0",
+      "triangles": 5760
+    },
+    {
+      "name": "Yosun -1_-1",
+      "triangles": 10800
+    },
+    {
+      "name": "Yosun 0_2",
+      "triangles": 6480
+    },
+    {
+      "name": "Ot kümeleri -1_-2",
+      "triangles": 8568
+    },
+    {
+      "name": "Ot kümeleri -1_0",
+      "triangles": 7392
+    },
+    {
+      "name": "Ot kümeleri 0_2",
+      "triangles": 7812
+    },
+    {
+      "name": "Ot kümeleri -1_-1",
+      "triangles": 8484
+    },
+    {
+      "name": "Ot kümeleri 0_-2",
+      "triangles": 7476
+    },
+    {
+      "name": "Ot kümeleri 0_1",
+      "triangles": 8064
+    },
+    {
+      "name": "Ot kümeleri -1_2",
+      "triangles": 6384
+    },
+    {
+      "name": "Ot kümeleri 0_-1",
+      "triangles": 6804
+    },
+    {
+      "name": "Ot kümeleri 0_-3",
+      "triangles": 6636
+    },
+    {
+      "name": "Ot kümeleri 0_0",
+      "triangles": 7980
+    },
+    {
+      "name": "Ot kümeleri -1_1",
+      "triangles": 7224
+    },
+    {
+      "name": "Ot kümeleri -1_-3",
+      "triangles": 8316
+    },
+    {
+      "name": "Eğrelti otları 0_-2",
+      "triangles": 9360
+    },
+    {
+      "name": "Eğrelti otları -1_2",
+      "triangles": 9360
+    },
+    {
+      "name": "Eğrelti otları -1_-2",
+      "triangles": 11880
+    },
+    {
+      "name": "Eğrelti otları 0_-1",
+      "triangles": 15120
+    },
+    {
+      "name": "Eğrelti otları -1_-3",
+      "triangles": 8280
+    },
+    {
+      "name": "Eğrelti otları 0_0",
+      "triangles": 12240
+    },
+    {
+      "name": "Eğrelti otları 0_1",
+      "triangles": 14400
+    },
+    {
+      "name": "Eğrelti otları -1_-1",
+      "triangles": 9360
+    },
+    {
+      "name": "Eğrelti otları -1_1",
+      "triangles": 11160
+    },
+    {
+      "name": "Eğrelti otları 0_2",
+      "triangles": 10080
+    },
+    {
+      "name": "Eğrelti otları -1_0",
+      "triangles": 7560
+    },
+    {
+      "name": "Eğrelti otları 0_-3",
+      "triangles": 7920
+    },
+    {
+      "name": "Patika kenarı çalıları 0_2",
+      "triangles": 4992
+    },
+    {
+      "name": "Patika kenarı çalıları 0_-2",
+      "triangles": 7904
+    },
+    {
+      "name": "Patika kenarı çalıları -1_1",
+      "triangles": 7072
+    },
+    {
+      "name": "Patika kenarı çalıları -1_0",
+      "triangles": 8736
+    },
+    {
+      "name": "Patika kenarı çalıları 0_0",
+      "triangles": 6656
+    },
+    {
+      "name": "Patika kenarı çalıları -1_-1",
+      "triangles": 4992
+    },
+    {
+      "name": "Patika kenarı çalıları 0_1",
+      "triangles": 6656
+    },
+    {
+      "name": "Patika kenarı çalıları -1_2",
+      "triangles": 5824
+    },
+    {
+      "name": "Patika kenarı çalıları 0_-3",
+      "triangles": 8320
+    },
+    {
+      "name": "Patika kenarı çalıları -1_-2",
+      "triangles": 8736
+    },
+    {
+      "name": "Patika kenarı çalıları -1_-3",
+      "triangles": 7072
+    },
+    {
+      "name": "Patika kenarı çalıları 0_-1",
+      "triangles": 6656
+    },
+    {
+      "name": "Düşmüş kütükler -1_-3",
+      "triangles": 540
+    },
+    {
+      "name": "Düşmüş kütükler -1_1",
+      "triangles": 240
+    },
+    {
+      "name": "Düşmüş kütükler 0_-1",
+      "triangles": 240
+    },
+    {
+      "name": "Düşmüş kütükler 0_0",
+      "triangles": 360
+    },
+    {
+      "name": "Düşmüş kütükler -1_-2",
+      "triangles": 600
+    },
+    {
+      "name": "Düşmüş kütükler 0_1",
+      "triangles": 300
+    },
+    {
+      "name": "Düşmüş kütükler 0_-3",
+      "triangles": 240
+    },
+    {
+      "name": "Düşmüş kütükler -1_-1",
+      "triangles": 180
+    },
+    {
+      "name": "Düşmüş kütükler 0_-2",
+      "triangles": 240
+    },
+    {
+      "name": "Düşmüş kütükler -1_0",
+      "triangles": 120
+    },
+    {
+      "name": "Düşmüş kütükler -1_2",
+      "triangles": 120
+    },
+    {
+      "name": "Düşmüş kütükler 0_2",
+      "triangles": 60
+    },
+    {
+      "name": "Kütükler -1_0",
+      "triangles": 88
+    },
+    {
+      "name": "Kütükler 0_-2",
+      "triangles": 176
+    },
+    {
+      "name": "Kütükler 0_0",
+      "triangles": 132
+    },
+    {
+      "name": "Kütükler 0_-1",
+      "triangles": 220
+    },
+    {
+      "name": "Kütükler -1_1",
+      "triangles": 88
+    },
+    {
+      "name": "Kütükler -1_-2",
+      "triangles": 88
+    },
+    {
+      "name": "Kütükler -1_-3",
+      "triangles": 44
+    },
+    {
+      "name": "Kütükler 0_1",
+      "triangles": 44
+    },
+    {
+      "name": "Kütükler -1_-1",
+      "triangles": 220
+    },
+    {
+      "name": "Kütükler 0_2",
+      "triangles": 44
+    },
+    {
+      "name": "Kıvrımlı kuru yapraklar -1_-3",
+      "triangles": 2400
+    },
+    {
+      "name": "Kıvrımlı kuru yapraklar -1_-2",
+      "triangles": 2680
+    },
+    {
+      "name": "Kıvrımlı kuru yapraklar 0_-3",
+      "triangles": 1440
+    },
+    {
+      "name": "Kıvrımlı kuru yapraklar -1_2",
+      "triangles": 2040
+    },
+    {
+      "name": "Kıvrımlı kuru yapraklar 0_1",
+      "triangles": 1960
+    },
+    {
+      "name": "Kıvrımlı kuru yapraklar -1_-1",
+      "triangles": 2600
+    },
+    {
+      "name": "Kıvrımlı kuru yapraklar 0_2",
+      "triangles": 1680
+    },
+    {
+      "name": "Kıvrımlı kuru yapraklar -1_0",
+      "triangles": 1120
+    },
+    {
+      "name": "Kıvrımlı kuru yapraklar 0_0",
+      "triangles": 1600
+    },
+    {
+      "name": "Kıvrımlı kuru yapraklar 0_-1",
+      "triangles": 1960
+    },
+    {
+      "name": "Kıvrımlı kuru yapraklar 0_-2",
+      "triangles": 1080
+    },
+    {
+      "name": "Kıvrımlı kuru yapraklar -1_1",
+      "triangles": 1000
+    },
+    {
+      "name": "Üç boyutlu kozalaklar -1_-2",
+      "triangles": 8640
+    },
+    {
+      "name": "Üç boyutlu kozalaklar -1_-3",
+      "triangles": 2160
+    },
+    {
+      "name": "Üç boyutlu kozalaklar -1_2",
+      "triangles": 4320
+    },
+    {
+      "name": "Üç boyutlu kozalaklar 0_-3",
+      "triangles": 6480
+    },
+    {
+      "name": "Üç boyutlu kozalaklar 0_2",
+      "triangles": 4320
+    },
+    {
+      "name": "Üç boyutlu kozalaklar 0_0",
+      "triangles": 8640
+    },
+    {
+      "name": "Üç boyutlu kozalaklar -1_-1",
+      "triangles": 4320
+    },
+    {
+      "name": "Üç boyutlu kozalaklar 0_-2",
+      "triangles": 10800
+    },
+    {
+      "name": "Üç boyutlu kozalaklar -1_1",
+      "triangles": 4320
+    },
+    {
+      "name": "Üç boyutlu kozalaklar 0_-1",
+      "triangles": 4320
+    },
+    {
+      "name": "Üç boyutlu kozalaklar -1_0",
+      "triangles": 12960
+    },
+    {
+      "name": "Üç boyutlu kozalaklar 0_1",
+      "triangles": 2160
+    },
+    {
+      "name": "Kuru ince dallar 0_-2",
+      "triangles": 640
+    },
+    {
+      "name": "Kuru ince dallar -1_2",
+      "triangles": 512
+    },
+    {
+      "name": "Kuru ince dallar -1_-2",
+      "triangles": 512
+    },
+    {
+      "name": "Kuru ince dallar 0_2",
+      "triangles": 640
+    },
+    {
+      "name": "Kuru ince dallar 0_0",
+      "triangles": 640
+    },
+    {
+      "name": "Kuru ince dallar -1_0",
+      "triangles": 512
+    },
+    {
+      "name": "Kuru ince dallar -1_-1",
+      "triangles": 512
+    },
+    {
+      "name": "Kuru ince dallar -1_1",
+      "triangles": 256
+    },
+    {
+      "name": "Kuru ince dallar -1_-3",
+      "triangles": 384
+    },
+    {
+      "name": "Kuru ince dallar 0_-1",
+      "triangles": 256
+    },
+    {
+      "name": "Kuru ince dallar 0_1",
+      "triangles": 512
+    },
+    {
+      "name": "Meşe palamutları 0_2",
+      "triangles": 280
+    },
+    {
+      "name": "Meşe palamutları -1_0",
+      "triangles": 280
+    },
+    {
+      "name": "Meşe palamutları -1_1",
+      "triangles": 280
+    },
+    {
+      "name": "Meşe palamutları -1_-2",
+      "triangles": 140
+    },
+    {
+      "name": "Meşe palamutları 0_-3",
+      "triangles": 140
+    },
+    {
+      "name": "Meşe palamutları -1_-1",
+      "triangles": 280
+    },
+    {
+      "name": "Meşe palamutları 0_-1",
+      "triangles": 280
+    },
+    {
+      "name": "Meşe palamutları 0_1",
+      "triangles": 140
+    },
+    {
+      "name": "Meşe palamutları 0_-2",
+      "triangles": 280
+    },
+    {
+      "name": "Meşe palamutları -1_-3",
+      "triangles": 140
+    },
+    {
+      "name": "Meşe palamutları -1_2",
+      "triangles": 140
+    },
+    {
+      "name": "Palamut şapkaları 0_2",
+      "triangles": 280
+    },
+    {
+      "name": "Palamut şapkaları -1_0",
+      "triangles": 280
+    },
+    {
+      "name": "Palamut şapkaları -1_1",
+      "triangles": 280
+    },
+    {
+      "name": "Palamut şapkaları -1_-2",
+      "triangles": 140
+    },
+    {
+      "name": "Palamut şapkaları 0_-3",
+      "triangles": 140
+    },
+    {
+      "name": "Palamut şapkaları -1_-1",
+      "triangles": 280
+    },
+    {
+      "name": "Palamut şapkaları 0_-1",
+      "triangles": 280
+    },
+    {
+      "name": "Palamut şapkaları 0_1",
+      "triangles": 140
+    },
+    {
+      "name": "Palamut şapkaları 0_-2",
+      "triangles": 280
+    },
+    {
+      "name": "Palamut şapkaları -1_-3",
+      "triangles": 140
+    },
+    {
+      "name": "Palamut şapkaları -1_2",
+      "triangles": 140
+    },
+    {
+      "name": "Mantar sapları -1_1",
+      "triangles": 540
+    },
+    {
+      "name": "Mantar sapları 0_2",
+      "triangles": 720
+    },
+    {
+      "name": "Mantar sapları 0_0",
+      "triangles": 990
+    },
+    {
+      "name": "Mantar sapları -1_-1",
+      "triangles": 900
+    },
+    {
+      "name": "Mantar sapları 0_1",
+      "triangles": 360
+    },
+    {
+      "name": "Mantar sapları -1_-2",
+      "triangles": 1080
+    },
+    {
+      "name": "Mantar sapları -1_0",
+      "triangles": 540
+    },
+    {
+      "name": "Mantar sapları 0_-3",
+      "triangles": 180
+    },
+    {
+      "name": "Mantar sapları 0_-2",
+      "triangles": 630
+    },
+    {
+      "name": "Mantar sapları -1_2",
+      "triangles": 180
+    },
+    {
+      "name": "Mantar sapları 0_-1",
+      "triangles": 270
+    },
+    {
+      "name": "Mantar sapları -1_-3",
+      "triangles": 180
+    },
+    {
+      "name": "Mantar şapkaları -1_1",
+      "triangles": 1512
+    },
+    {
+      "name": "Mantar şapkaları 0_2",
+      "triangles": 2016
+    },
+    {
+      "name": "Mantar şapkaları 0_0",
+      "triangles": 2772
+    },
+    {
+      "name": "Mantar şapkaları -1_-1",
+      "triangles": 2520
+    },
+    {
+      "name": "Mantar şapkaları 0_1",
+      "triangles": 1008
+    },
+    {
+      "name": "Mantar şapkaları -1_-2",
+      "triangles": 3024
+    },
+    {
+      "name": "Mantar şapkaları -1_0",
+      "triangles": 1512
+    },
+    {
+      "name": "Mantar şapkaları 0_-3",
+      "triangles": 504
+    },
+    {
+      "name": "Mantar şapkaları 0_-2",
+      "triangles": 1764
+    },
+    {
+      "name": "Mantar şapkaları -1_2",
+      "triangles": 504
+    },
+    {
+      "name": "Mantar şapkaları 0_-1",
+      "triangles": 756
+    },
+    {
+      "name": "Mantar şapkaları -1_-3",
+      "triangles": 504
+    },
+    {
+      "name": "Mantar alt yüzeyi -1_1",
+      "triangles": 840
+    },
+    {
+      "name": "Mantar alt yüzeyi 0_2",
+      "triangles": 1120
+    },
+    {
+      "name": "Mantar alt yüzeyi 0_0",
+      "triangles": 1540
+    },
+    {
+      "name": "Mantar alt yüzeyi -1_-1",
+      "triangles": 1400
+    },
+    {
+      "name": "Mantar alt yüzeyi 0_1",
+      "triangles": 560
+    },
+    {
+      "name": "Mantar alt yüzeyi -1_-2",
+      "triangles": 1680
+    },
+    {
+      "name": "Mantar alt yüzeyi -1_0",
+      "triangles": 840
+    },
+    {
+      "name": "Mantar alt yüzeyi 0_-3",
+      "triangles": 280
+    },
+    {
+      "name": "Mantar alt yüzeyi 0_-2",
+      "triangles": 980
+    },
+    {
+      "name": "Mantar alt yüzeyi -1_2",
+      "triangles": 280
+    },
+    {
+      "name": "Mantar alt yüzeyi 0_-1",
+      "triangles": 420
+    },
+    {
+      "name": "Mantar alt yüzeyi -1_-3",
+      "triangles": 280
+    },
+    {
+      "name": "Çiçek sapları -1_-2",
+      "triangles": 3180
+    },
+    {
+      "name": "Çiçek sapları -1_-3",
+      "triangles": 2700
+    },
+    {
+      "name": "Çiçek sapları 0_0",
+      "triangles": 4800
+    },
+    {
+      "name": "Çiçek sapları -1_0",
+      "triangles": 2120
+    },
+    {
+      "name": "Çiçek sapları 0_-3",
+      "triangles": 1560
+    },
+    {
+      "name": "Çiçek sapları 0_-1",
+      "triangles": 2460
+    },
+    {
+      "name": "Çiçek sapları -1_-1",
+      "triangles": 2360
+    },
+    {
+      "name": "Çiçek sapları 0_1",
+      "triangles": 2340
+    },
+    {
+      "name": "Çiçek sapları -1_2",
+      "triangles": 1140
+    },
+    {
+      "name": "Çiçek sapları 0_-2",
+      "triangles": 1540
+    },
+    {
+      "name": "Çiçek sapları -1_1",
+      "triangles": 3360
+    },
+    {
+      "name": "Çiçek sapları 0_2",
+      "triangles": 1740
+    },
+    {
+      "name": "Çiçek yaprakları -1_-2",
+      "triangles": 8904
+    },
+    {
+      "name": "Çiçek yaprakları -1_-3",
+      "triangles": 7560
+    },
+    {
+      "name": "Çiçek yaprakları 0_0",
+      "triangles": 13440
+    },
+    {
+      "name": "Çiçek yaprakları -1_0",
+      "triangles": 5936
+    },
+    {
+      "name": "Çiçek yaprakları 0_-3",
+      "triangles": 4368
+    },
+    {
+      "name": "Çiçek yaprakları 0_-1",
+      "triangles": 6888
+    },
+    {
+      "name": "Çiçek yaprakları -1_-1",
+      "triangles": 6608
+    },
+    {
+      "name": "Çiçek yaprakları 0_1",
+      "triangles": 6552
+    },
+    {
+      "name": "Çiçek yaprakları -1_2",
+      "triangles": 3192
+    },
+    {
+      "name": "Çiçek yaprakları 0_-2",
+      "triangles": 4312
+    },
+    {
+      "name": "Çiçek yaprakları -1_1",
+      "triangles": 9408
+    },
+    {
+      "name": "Çiçek yaprakları 0_2",
+      "triangles": 4872
+    },
+    {
+      "name": "Çiçek merkezleri -1_-2",
+      "triangles": 10176
+    },
+    {
+      "name": "Çiçek merkezleri -1_-3",
+      "triangles": 8640
+    },
+    {
+      "name": "Çiçek merkezleri 0_0",
+      "triangles": 15360
+    },
+    {
+      "name": "Çiçek merkezleri -1_0",
+      "triangles": 6784
+    },
+    {
+      "name": "Çiçek merkezleri 0_-3",
+      "triangles": 4992
+    },
+    {
+      "name": "Çiçek merkezleri 0_-1",
+      "triangles": 7872
+    },
+    {
+      "name": "Çiçek merkezleri -1_-1",
+      "triangles": 7552
+    },
+    {
+      "name": "Çiçek merkezleri 0_1",
+      "triangles": 7488
+    },
+    {
+      "name": "Çiçek merkezleri -1_2",
+      "triangles": 3648
+    },
+    {
+      "name": "Çiçek merkezleri 0_-2",
+      "triangles": 4928
+    },
+    {
+      "name": "Çiçek merkezleri -1_1",
+      "triangles": 10752
+    },
+    {
+      "name": "Çiçek merkezleri 0_2",
+      "triangles": 5568
+    },
+    {
+      "name": "Papatya biçimli taç yapraklar -1_-2",
+      "triangles": 13824
+    },
+    {
+      "name": "Papatya biçimli taç yapraklar -1_0",
+      "triangles": 8640
+    },
+    {
+      "name": "Papatya biçimli taç yapraklar -1_-3",
+      "triangles": 9936
+    },
+    {
+      "name": "Papatya biçimli taç yapraklar -1_-1",
+      "triangles": 10152
+    },
+    {
+      "name": "Papatya biçimli taç yapraklar 0_0",
+      "triangles": 17064
+    },
+    {
+      "name": "Papatya biçimli taç yapraklar 0_1",
+      "triangles": 7776
+    },
+    {
+      "name": "Papatya biçimli taç yapraklar -1_2",
+      "triangles": 4752
+    },
+    {
+      "name": "Papatya biçimli taç yapraklar 0_-3",
+      "triangles": 6048
+    },
+    {
+      "name": "Papatya biçimli taç yapraklar 0_-2",
+      "triangles": 3888
+    },
+    {
+      "name": "Papatya biçimli taç yapraklar -1_1",
+      "triangles": 12528
+    },
+    {
+      "name": "Papatya biçimli taç yapraklar 0_-1",
+      "triangles": 6696
+    },
+    {
+      "name": "Papatya biçimli taç yapraklar 0_2",
+      "triangles": 6048
+    },
+    {
+      "name": "Çanak biçimli taç yapraklar -1_-2",
+      "triangles": 5760
+    },
+    {
+      "name": "Çanak biçimli taç yapraklar -1_-3",
+      "triangles": 5400
+    },
+    {
+      "name": "Çanak biçimli taç yapraklar 0_0",
+      "triangles": 9720
+    },
+    {
+      "name": "Çanak biçimli taç yapraklar -1_-1",
+      "triangles": 4920
+    },
+    {
+      "name": "Çanak biçimli taç yapraklar 0_1",
+      "triangles": 5160
+    },
+    {
+      "name": "Çanak biçimli taç yapraklar -1_0",
+      "triangles": 3480
+    },
+    {
+      "name": "Çanak biçimli taç yapraklar -1_1",
+      "triangles": 6720
+    },
+    {
+      "name": "Çanak biçimli taç yapraklar 0_2",
+      "triangles": 3720
+    },
+    {
+      "name": "Çanak biçimli taç yapraklar 0_-3",
+      "triangles": 1800
+    },
+    {
+      "name": "Çanak biçimli taç yapraklar 0_-2",
+      "triangles": 3360
+    },
+    {
+      "name": "Çanak biçimli taç yapraklar 0_-1",
+      "triangles": 5640
+    },
+    {
+      "name": "Çanak biçimli taç yapraklar -1_2",
+      "triangles": 1800
+    },
+    {
+      "name": "Yıldız biçimli taç yapraklar -1_-3",
+      "triangles": 6336
+    },
+    {
+      "name": "Yıldız biçimli taç yapraklar -1_-2",
+      "triangles": 6768
+    },
+    {
+      "name": "Yıldız biçimli taç yapraklar -1_0",
+      "triangles": 5328
+    },
+    {
+      "name": "Yıldız biçimli taç yapraklar 0_-3",
+      "triangles": 5040
+    },
+    {
+      "name": "Yıldız biçimli taç yapraklar 0_-1",
+      "triangles": 6480
+    },
+    {
+      "name": "Yıldız biçimli taç yapraklar -1_-1",
+      "triangles": 4320
+    },
+    {
+      "name": "Yıldız biçimli taç yapraklar -1_2",
+      "triangles": 2880
+    },
+    {
+      "name": "Yıldız biçimli taç yapraklar 0_0",
+      "triangles": 11520
+    },
+    {
+      "name": "Yıldız biçimli taç yapraklar 0_1",
+      "triangles": 5472
+    },
+    {
+      "name": "Yıldız biçimli taç yapraklar 0_2",
+      "triangles": 4032
+    },
+    {
+      "name": "Yıldız biçimli taç yapraklar 0_-2",
+      "triangles": 4464
+    },
+    {
+      "name": "Yıldız biçimli taç yapraklar -1_1",
+      "triangles": 7776
+    },
+    {
+      "name": "Orman rozet bitkileri 0_-2",
+      "triangles": 2016
+    },
+    {
+      "name": "Orman rozet bitkileri 0_0",
+      "triangles": 2016
+    },
+    {
+      "name": "Orman rozet bitkileri -1_2",
+      "triangles": 1176
+    },
+    {
+      "name": "Orman rozet bitkileri -1_1",
+      "triangles": 2520
+    },
+    {
+      "name": "Orman rozet bitkileri 0_1",
+      "triangles": 3360
+    },
+    {
+      "name": "Orman rozet bitkileri -1_-1",
+      "triangles": 1680
+    },
+    {
+      "name": "Orman rozet bitkileri 0_2",
+      "triangles": 1344
+    },
+    {
+      "name": "Orman rozet bitkileri -1_0",
+      "triangles": 2016
+    },
+    {
+      "name": "Orman rozet bitkileri -1_-3",
+      "triangles": 1344
+    },
+    {
+      "name": "Orman rozet bitkileri -1_-2",
+      "triangles": 2520
+    },
+    {
+      "name": "Orman rozet bitkileri 0_-1",
+      "triangles": 1176
+    },
+    {
+      "name": "Orman rozet bitkileri 0_-3",
+      "triangles": 1176
+    },
+    {
+      "name": "Geniş yapraklı bitkiler -1_0",
+      "triangles": 1344
+    },
+    {
+      "name": "Geniş yapraklı bitkiler -1_-3",
+      "triangles": 1512
+    },
+    {
+      "name": "Geniş yapraklı bitkiler -1_2",
+      "triangles": 840
+    },
+    {
+      "name": "Geniş yapraklı bitkiler -1_-1",
+      "triangles": 2184
+    },
+    {
+      "name": "Geniş yapraklı bitkiler 0_-2",
+      "triangles": 1540
+    },
+    {
+      "name": "Geniş yapraklı bitkiler 0_2",
+      "triangles": 2436
+    },
+    {
+      "name": "Geniş yapraklı bitkiler 0_1",
+      "triangles": 840
+    },
+    {
+      "name": "Geniş yapraklı bitkiler -1_-2",
+      "triangles": 2520
+    },
+    {
+      "name": "Geniş yapraklı bitkiler 0_0",
+      "triangles": 2856
+    },
+    {
+      "name": "Geniş yapraklı bitkiler 0_-1",
+      "triangles": 2968
+    },
+    {
+      "name": "Geniş yapraklı bitkiler -1_1",
+      "triangles": 1904
+    },
+    {
+      "name": "Geniş yapraklı bitkiler 0_-3",
+      "triangles": 1540
+    },
+    {
+      "name": "İnce yapraklı bitkiler -1_0",
+      "triangles": 2800
+    },
+    {
+      "name": "İnce yapraklı bitkiler -1_-3",
+      "triangles": 3304
+    },
+    {
+      "name": "İnce yapraklı bitkiler -1_1",
+      "triangles": 2240
+    },
+    {
+      "name": "İnce yapraklı bitkiler -1_-1",
+      "triangles": 2464
+    },
+    {
+      "name": "İnce yapraklı bitkiler 0_0",
+      "triangles": 2632
+    },
+    {
+      "name": "İnce yapraklı bitkiler 0_-1",
+      "triangles": 3248
+    },
+    {
+      "name": "İnce yapraklı bitkiler -1_-2",
+      "triangles": 2688
+    },
+    {
+      "name": "İnce yapraklı bitkiler -1_2",
+      "triangles": 1792
+    },
+    {
+      "name": "İnce yapraklı bitkiler 0_-3",
+      "triangles": 2016
+    },
+    {
+      "name": "İnce yapraklı bitkiler 0_1",
+      "triangles": 2576
+    },
+    {
+      "name": "İnce yapraklı bitkiler 0_-2",
+      "triangles": 2016
+    },
+    {
+      "name": "İnce yapraklı bitkiler 0_2",
+      "triangles": 1176
+    },
+    {
+      "name": "Bitki sürgün sapları 0_-2",
+      "triangles": 140
+    },
+    {
+      "name": "Bitki sürgün sapları -1_-3",
+      "triangles": 120
+    },
+    {
+      "name": "Bitki sürgün sapları -1_0",
+      "triangles": 120
+    },
+    {
+      "name": "Bitki sürgün sapları 0_0",
+      "triangles": 140
+    },
+    {
+      "name": "Bitki sürgün sapları 0_-3",
+      "triangles": 60
+    },
+    {
+      "name": "Bitki sürgün sapları 0_1",
+      "triangles": 200
+    },
+    {
+      "name": "Bitki sürgün sapları -1_-1",
+      "triangles": 180
+    },
+    {
+      "name": "Bitki sürgün sapları 0_-1",
+      "triangles": 220
+    },
+    {
+      "name": "Bitki sürgün sapları -1_-2",
+      "triangles": 160
+    },
+    {
+      "name": "Bitki sürgün sapları 0_2",
+      "triangles": 120
+    },
+    {
+      "name": "Bitki sürgün sapları -1_1",
+      "triangles": 80
+    },
+    {
+      "name": "Bitki sürgün sapları -1_2",
+      "triangles": 40
+    },
+    {
+      "name": "Bitki tomurcukları 0_-2",
+      "triangles": 392
+    },
+    {
+      "name": "Bitki tomurcukları -1_-3",
+      "triangles": 336
+    },
+    {
+      "name": "Bitki tomurcukları -1_0",
+      "triangles": 336
+    },
+    {
+      "name": "Bitki tomurcukları 0_0",
+      "triangles": 392
+    },
+    {
+      "name": "Bitki tomurcukları 0_-3",
+      "triangles": 168
+    },
+    {
+      "name": "Bitki tomurcukları 0_1",
+      "triangles": 560
+    },
+    {
+      "name": "Bitki tomurcukları -1_-1",
+      "triangles": 504
+    },
+    {
+      "name": "Bitki tomurcukları 0_-1",
+      "triangles": 616
+    },
+    {
+      "name": "Bitki tomurcukları -1_-2",
+      "triangles": 448
+    },
+    {
+      "name": "Bitki tomurcukları 0_2",
+      "triangles": 336
+    },
+    {
+      "name": "Bitki tomurcukları -1_1",
+      "triangles": 224
+    },
+    {
+      "name": "Bitki tomurcukları -1_2",
+      "triangles": 112
+    }
+  ],
+  "triangles": 2010250,
+  "bytes": 131941468,
+  "meshes": 473,
+  "images": 17,
+  "sections": [
+    {
+      "file": "forest-0.glb",
+      "bytes": 57978552,
+      "meshes": 167
+    },
+    {
+      "file": "forest-1.glb",
+      "bytes": 53920700,
+      "meshes": 191
+    },
+    {
+      "file": "forest-2.glb",
+      "bytes": 20042216,
+      "meshes": 115
+    }
+  ],
+  "source": "approved web forest geometry; sampled 3D decoration and chunked meshes",
+  "unityCompiled": false
+}
