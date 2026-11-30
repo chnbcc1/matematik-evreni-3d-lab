@@ -13,9 +13,9 @@ const bones=doc=>doc.getRoot().listSkins().map(s=>s.listJoints().map(n=>n.getNam
 const stats=doc=>{let triangles=0,vertices=0,morphTargets=0;for(const m of doc.getRoot().listMeshes())for(const p of m.listPrimitives()){triangles+=(p.getIndices()?.getCount()||p.getAttribute('POSITION').getCount())/3;vertices+=p.getAttribute('POSITION').getCount();morphTargets+=p.listTargets().length;}return{triangles,vertices,morphTargets,animations:names(doc),joints:bones(doc)};};
 for(const kind of ['erdem','ciko']){
  const source=await fs.readFile(kind+'.data.js','utf8');
- const match=source.match(/"([A-Za-z0-9+/=]{100,})"/);
- assert(match,'embedded GLB missing');
- const bytes=Buffer.from(match[1],'base64');
+ const start=source.indexOf('="')+2,end=source.lastIndexOf('"');
+ assert(start>1&&end>start,'embedded GLB missing');
+ const bytes=Buffer.from(source.slice(start,end),'base64');
  const original=await io.readBinary(bytes);
  const before=stats(original);
  const beforeTextures=await Promise.all(original.getRoot().listTextures().map(async t=>{const m=await sharp(t.getImage()).metadata();return{width:m.width,height:m.height,bytes:t.getImage().length};}));
