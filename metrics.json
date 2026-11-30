@@ -45,7 +45,7 @@
   "gateTests": 82,
   "cross": 2,
   "maxOut": 0,
-  "version": "0.12o",
+  "version": "0.12p",
   "character_models_identical": true,
   "game_code_identical_except_version": false,
   "static_forest_instanced_placement_identical": true,
@@ -103,5 +103,22 @@
     "gate_tests": 82,
     "desktop_scene_unchanged": true,
     "real_device_fps_test": false
+  },
+  "mobile_optimization_v2": {
+    "scene_triangles_v012o_smooth": 1319306,
+    "scene_triangles_auto_initial": 835952,
+    "scene_triangles_light": 602178,
+    "scene_triangles_sharp": 3245188,
+    "environment_shadow_triangles_v012o_smooth": 532310,
+    "environment_shadow_triangles_light": 63197,
+    "desktop_scene_unchanged": true,
+    "gate_tests": 82,
+    "real_device_fps_test": false,
+    "ratio": [
+      1.3,
+      1.4,
+      1.55,
+      1.8
+    ]
   }
 }
