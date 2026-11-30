@@ -1,0 +1,314 @@
+{
+  "method": "attribute-preserving mesh simplification; uncompressed GLB; resized source textures",
+  "visualApproval": false,
+  "realDeviceTest": false,
+  "models": {
+    "erdem": {
+      "original": {
+        "triangles": 49854,
+        "vertices": 43723,
+        "morphTargets": 1,
+        "animations": [
+          "Crouch",
+          "CrouchWalk",
+          "Idle",
+          "Jump",
+          "Land",
+          "Run",
+          "Takeoff",
+          "Walk"
+        ],
+        "joints": [
+          [
+            "Pelvis",
+            "Spine",
+            "Head",
+            "UpperArm_L",
+            "Forearm_L",
+            "Hand_L",
+            "Thigh_L",
+            "Shin_L",
+            "Foot_L",
+            "UpperArm_R",
+            "Forearm_R",
+            "Hand_R",
+            "Thigh_R",
+            "Shin_R",
+            "Foot_R"
+          ]
+        ],
+        "bytes": 12160108,
+        "textures": [
+          {
+            "width": 2048,
+            "height": 2048,
+            "bytes": 2295844
+          },
+          {
+            "width": 2048,
+            "height": 2048,
+            "bytes": 2621294
+          },
+          {
+            "width": 2048,
+            "height": 2048,
+            "bytes": 3134946
+          }
+        ]
+      },
+      "variants": {
+        "balanced": {
+          "triangles": 30904,
+          "vertices": 30487,
+          "morphTargets": 1,
+          "animations": [
+            "Crouch",
+            "CrouchWalk",
+            "Idle",
+            "Jump",
+            "Land",
+            "Run",
+            "Takeoff",
+            "Walk"
+          ],
+          "joints": [
+            [
+              "Pelvis",
+              "Spine",
+              "Head",
+              "UpperArm_L",
+              "Forearm_L",
+              "Hand_L",
+              "Thigh_L",
+              "Shin_L",
+              "Foot_L",
+              "UpperArm_R",
+              "Forearm_R",
+              "Hand_R",
+              "Thigh_R",
+              "Shin_R",
+              "Foot_R"
+            ]
+          ],
+          "bytes": 3493204,
+          "textures": [
+            {
+              "width": 1024,
+              "height": 1024,
+              "bytes": 285401,
+              "mime": "image/jpeg"
+            },
+            {
+              "width": 512,
+              "height": 512,
+              "bytes": 199162,
+              "mime": "image/png"
+            },
+            {
+              "width": 512,
+              "height": 512,
+              "bytes": 265065,
+              "mime": "image/png"
+            }
+          ],
+          "ratio": 0.62,
+          "error": 0.002
+        },
+        "performance": {
+          "triangles": 20938,
+          "vertices": 23303,
+          "morphTargets": 1,
+          "animations": [
+            "Crouch",
+            "CrouchWalk",
+            "Idle",
+            "Jump",
+            "Land",
+            "Run",
+            "Takeoff",
+            "Walk"
+          ],
+          "joints": [
+            [
+              "Pelvis",
+              "Spine",
+              "Head",
+              "UpperArm_L",
+              "Forearm_L",
+              "Hand_L",
+              "Thigh_L",
+              "Shin_L",
+              "Foot_L",
+              "UpperArm_R",
+              "Forearm_R",
+              "Hand_R",
+              "Thigh_R",
+              "Shin_R",
+              "Foot_R"
+            ]
+          ],
+          "bytes": 2858680,
+          "textures": [
+            {
+              "width": 1024,
+              "height": 1024,
+              "bytes": 285401,
+              "mime": "image/jpeg"
+            },
+            {
+              "width": 512,
+              "height": 512,
+              "bytes": 199162,
+              "mime": "image/png"
+            },
+            {
+              "width": 512,
+              "height": 512,
+              "bytes": 265065,
+              "mime": "image/png"
+            }
+          ],
+          "ratio": 0.42,
+          "error": 0.006
+        }
+      }
+    },
+    "ciko": {
+      "original": {
+        "triangles": 49946,
+        "vertices": 40191,
+        "morphTargets": 0,
+        "animations": [
+          "Fly",
+          "Glide",
+          "Perch"
+        ],
+        "joints": [
+          [
+            "Body",
+            "Head",
+            "Tail",
+            "Wing_L",
+            "Wing_R",
+            "Foot_L",
+            "Foot_R",
+            "WingTip_L",
+            "WingTip_R"
+          ]
+        ],
+        "bytes": 11538660,
+        "textures": [
+          {
+            "width": 2048,
+            "height": 2048,
+            "bytes": 2075320
+          },
+          {
+            "width": 2048,
+            "height": 2048,
+            "bytes": 2988225
+          },
+          {
+            "width": 2048,
+            "height": 2048,
+            "bytes": 2909337
+          }
+        ]
+      },
+      "variants": {
+        "balanced": {
+          "triangles": 23972,
+          "vertices": 23693,
+          "morphTargets": 0,
+          "animations": [
+            "Fly",
+            "Glide",
+            "Perch"
+          ],
+          "joints": [
+            [
+              "Body",
+              "Head",
+              "Tail",
+              "Wing_L",
+              "Wing_R",
+              "Foot_L",
+              "Foot_R",
+              "WingTip_L",
+              "WingTip_R"
+            ]
+          ],
+          "bytes": 2243248,
+          "textures": [
+            {
+              "width": 1024,
+              "height": 1024,
+              "bytes": 268177,
+              "mime": "image/jpeg"
+            },
+            {
+              "width": 512,
+              "height": 512,
+              "bytes": 244753,
+              "mime": "image/png"
+            },
+            {
+              "width": 512,
+              "height": 512,
+              "bytes": 237287,
+              "mime": "image/png"
+            }
+          ],
+          "ratio": 0.48,
+          "error": 0.002
+        },
+        "performance": {
+          "triangles": 14980,
+          "vertices": 16890,
+          "morphTargets": 0,
+          "animations": [
+            "Fly",
+            "Glide",
+            "Perch"
+          ],
+          "joints": [
+            [
+              "Body",
+              "Head",
+              "Tail",
+              "Wing_L",
+              "Wing_R",
+              "Foot_L",
+              "Foot_R",
+              "WingTip_L",
+              "WingTip_R"
+            ]
+          ],
+          "bytes": 1808324,
+          "textures": [
+            {
+              "width": 1024,
+              "height": 1024,
+              "bytes": 268177,
+              "mime": "image/jpeg"
+            },
+            {
+              "width": 512,
+              "height": 512,
+              "bytes": 244753,
+              "mime": "image/png"
+            },
+            {
+              "width": 512,
+              "height": 512,
+              "bytes": 237287,
+              "mime": "image/png"
+            }
+          ],
+          "ratio": 0.3,
+          "error": 0.006
+        }
+      }
+    }
+  }
+}
