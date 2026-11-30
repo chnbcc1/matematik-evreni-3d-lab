@@ -1,188 +1,185 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>Matematik Evreni · 3D Lab</title><style>
-*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#152b2a;color:#fff;font-family:system-ui,-apple-system,sans-serif;touch-action:none}canvas{display:block;width:100%;height:100%;touch-action:none}button{font:inherit;color:inherit;border:1px solid #ffffff38;background:#173b36df;border-radius:16px;padding:12px 18px;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}button:active{background:#44816a}#hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.tag{background:#102b25dc;border:1px solid #d4e7bc40;border-radius:13px;padding:10px 14px;box-shadow:0 4px 22px #0004}small{color:#d1dcb7;letter-spacing:1.5px;font-size:10px;font-weight:750}.title{font-size:17px;font-weight:800}.objective{font-size:12px;color:#d6e5cb;margin-top:4px}.bottom{display:flex;align-items:flex-end;justify-content:space-between}.controls{display:flex;flex-direction:column;gap:8px;align-items:flex-end;pointer-events:auto}.controls button{min-width:100px;font-size:13px;font-weight:700}.joy{width:116px;height:116px;background:#132c28a8;border:2px solid #d7eac166;box-shadow:inset 0 0 20px #0005;border-radius:50%;position:relative;pointer-events:auto;touch-action:none}.joy:before,.joy:after{content:'';position:absolute;background:#ffffff20}.joy:before{width:1px;height:90%;left:50%;top:5%}.joy:after{height:1px;width:90%;top:50%;left:5%}#knob{position:absolute;left:50%;top:50%;width:46px;height:46px;transform:translate(-50%,-50%);border-radius:50%;background:#dce5bcbd;border:2px solid #fff9;box-shadow:0 2px 12px #0006;z-index:1}.hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);text-align:center;font-size:12px;background:#102b25d9;padding:9px 13px;border-radius:10px;max-width:43%;color:#e7ebd4}.top button{pointer-events:auto;padding:10px 12px;font-size:12px}.dialog{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#071e1bd1;z-index:4;padding:14px;overflow:auto;touch-action:pan-y}.panel{width:min(440px,100%);padding:22px;background:#173a32;border:1px solid #d1b878;border-radius:22px;box-shadow:0 20px 60px #0007}.panel h2{margin:6px 0 9px;font-size:24px;color:#f6dfa0}.panel p{margin:8px 0 14px;line-height:1.5;color:#e3e8d8}.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}.choices button{font-size:20px}.close{width:100%;margin-top:12px}.status{min-height:24px;font-size:13px;color:#f6dfa0;margin-top:8px}.intro{display:flex}.intro .panel{text-align:center}.intro .panel button{width:100%;background:#b7c77e;color:#172a22;font-weight:800}.intro h2{font-size:32px}.intro .sub{font-size:12px}.badge{color:#f1df9c;font-size:11px;letter-spacing:2px}#error{display:none;position:absolute;inset:0;padding:30px;background:#172f29;z-index:6}#mini{width:85px;height:85px;position:absolute;right:18px;top:75px;border-radius:12px;background:#102b25cc;border:1px solid #ffffff36;pointer-events:none}@media(max-height:450px){.joy{width:94px;height:94px}#knob{width:38px;height:38px}.panel{padding:12px 18px}.panel h2{font-size:20px}.panel p{margin:4px 0 8px}.choices button{padding:7px}.intro h2{font-size:24px}#mini{width:62px;height:62px;top:58px}.tag{padding:6px 10px}.controls{gap:5px}.controls button{padding:8px 12px}.hint{bottom:12px}}
-</style></head><body><canvas id="world"></canvas><div id="hud"><div class="top"><div class="tag"><small>MATEMATİK EVRENİ · 3D LAB · v0.8</small><div class="title">Fısıldayan Orman</div><div id="objective" class="objective">Işıklı taş geçidi bul</div></div><button id="reset">↻ Yeniden</button></div><canvas id="mini" width="170" height="170"></canvas><div class="bottom"><div class="joy" id="joy" aria-label="Hareket joystick"><div id="knob"></div></div><div class="controls"><button id="camera">◉ Geniş açı</button><button id="interact">✦ Araştır</button><button id="jump">↑ Zıpla</button></div></div><div class="hint" id="hint">Joystick ile patikayı keşfet.</div></div><div class="dialog intro" id="intro"><div class="panel"><div class="badge">DENEYSEL SÜRÜM · 0.8</div><h2>Fısıldayan Orman</h2><p>Erdem ve Çiko ile gizemli taş geçide ulaş. Ormanı keşfet, matematik bilmecesini çöz ve kapıyı aç.</p><button id="start" disabled style="opacity:.65">Maceraya başla</button><p id="bootStatus" role="status" style="font-size:13px;color:#f6dfa0">Oyun motoru yükleniyor. Düğme etkinleşmezse dosya önizlemesi yerine GitHub Pages bağlantısını Safari ile aç.</p><p class="sub">Joystick / WASD · Zıpla / Boşluk · Araştır / E<br>Telefonu yatay tutman önerilir.</p></div></div><div class="dialog" id="quiz"><div class="panel"><small>TAŞ GEÇİT · 01</small><h2>Çiko: Burayı araştırmalıyız!</h2><p>Geçidin çalışması için aşağıdaki işlemin sonucu hangi üslü sayıya eşittir?</p><p style="font-size:27px;text-align:center;font-weight:800">2<sup>3</sup> · 2<sup>4</sup></p><div class="choices" id="choices"><button data-a="5">2<sup>5</sup></button><button data-a="7">2<sup>7</sup></button><button data-a="12">2<sup>12</sup></button><button data-a="1">2<sup>1</sup></button></div><div class="status" id="feedback"></div><button class="close" id="closeQuiz">Patikaya dön</button></div></div><div id="error">Bu cihazda WebGL başlatılamadı. Dosyayı güncel Chrome, Safari veya Firefox ile açmayı deneyin.</div>
-<script>
-window.addEventListener('error', function(e){var el=document.getElementById('error');el.textContent='Oyun motoru başlatılamadı: '+(e.message||'Bilinmeyen hata')+'. Safari veya Chrome üzerinden web sayfası olarak açmayı dene.';el.style.display='block';});
-</script>
-<script>
-'use strict';
-const $=id=>document.getElementById(id), canvas=$('world'), gl=canvas.getContext('webgl',{alpha:false,antialias:true});
-if(!gl){$('error').style.display='block';throw Error('WebGL desteklenmiyor')}
-const vs=`attribute vec3 aPos,aNorm; uniform mat4 uM,uVP; uniform vec3 uColor; varying vec3 vW,vN,vC; void main(){vec4 w=uM*vec4(aPos,1.);vW=w.xyz;vN=normalize(mat3(uM)*aNorm);vC=uColor;gl_Position=uVP*w;}`;
-const fs=`precision mediump float; varying vec3 vW,vN,vC;uniform vec3 uEye;uniform float uGlow,uFog;void main(){vec3 n=normalize(vN);float d=max(dot(n,normalize(vec3(-.6,1.,.45))),0.);vec3 c=vC*(.59+.41*d)+vec3(.07,.06,.025)*d; c=mix(c,vC,uGlow);float f=1.-exp(-length(vW-uEye)*uFog);gl_FragColor=vec4(mix(c,vec3(.59,.73,.64),clamp(f,0.,.93)),1.);}`;
-function shader(t,s){let x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));return x}let pr=gl.createProgram();gl.attachShader(pr,shader(gl.VERTEX_SHADER,vs));gl.attachShader(pr,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));gl.useProgram(pr);
-let U={};for(let s of ['uM','uVP','uColor','uEye','uGlow','uFog'])U[s]=gl.getUniformLocation(pr,s);let ap=gl.getAttribLocation(pr,'aPos'),an=gl.getAttribLocation(pr,'aNorm');gl.enableVertexAttribArray(ap);gl.enableVertexAttribArray(an);gl.enable(gl.DEPTH_TEST);
-const V=(x,y,z)=>[x,y,z],sub=(a,b)=>a.map((x,i)=>x-b[i]),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>{let l=Math.hypot(...a)||1;return a.map(x=>x/l)}, clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mix=(a,b,t)=>a+(b-a)*t;
-function mul(a,b){let o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)for(let k=0;k<4;k++)o[c*4+r]+=a[k*4+r]*b[c*4+k];return o}
-function model(x,y,z,sx,sy,sz,r=0,rx=0,rz=0){let c=Math.cos(r),s=Math.sin(r),cx=Math.cos(rx),sx1=Math.sin(rx),cz=Math.cos(rz),sz1=Math.sin(rz);let a=new Float32Array([c,0,-s,0,0,1,0,0,s,0,c,0,x,y,z,1]);let b=new Float32Array([1,0,0,0,0,cx,sx1,0,0,-sx1,cx,0,0,0,0,1]);let d=new Float32Array([cz,sz1,0,0,-sz1,cz,0,0,0,0,1,0,0,0,0,1]);let m=mul(mul(a,b),d);for(let i=0;i<4;i++){m[i]*=sx;m[4+i]*=sy;m[8+i]*=sz}return m}
-function view(e,t){let z=norm(sub(e,t)),x=norm(cross([0,1,0],z)),y=cross(z,x);return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,e),-dot(y,e),-dot(z,e),1])}
-function perspective(f,a,n=.1,b=130){let q=1/Math.tan(f/2);return new Float32Array([q/a,0,0,0,0,q,0,0,0,0,(b+n)/(n-b),-1,0,0,2*b*n/(n-b),0])}
-function mesh(tris,smooth=false){let a=[];for(let tri of tris){let n=norm(cross(sub(tri[1],tri[0]),sub(tri[2],tri[0])));for(let p of tri)a.push(...p,...(smooth?norm(p):n))}let b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);return {b,count:a.length/6}}
-function box(){let p=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]],f=[[0,3,2,1],[4,5,6,7],[0,4,7,3],[1,2,6,5],[3,7,6,2],[0,1,5,4]];return mesh(f.flatMap(([a,b,c,d])=>[[p[a],p[b],p[c]],[p[a],p[c],p[d]]]))}
-function sphere(n=10,m=6){let a=[],p=(i,j)=>[Math.sin(j*Math.PI/m)*Math.cos(i*Math.PI*2/n),Math.cos(j*Math.PI/m),Math.sin(j*Math.PI/m)*Math.sin(i*Math.PI*2/n)];for(let i=0;i<n;i++)for(let j=0;j<m;j++){let q=p(i,j),r=p(i+1,j),s=p(i+1,j+1),t=p(i,j+1);a.push([q,r,s],[q,s,t])}return mesh(a,true)}
-function cone(n=9,top=0){let a=[];for(let i=0;i<n;i++){let p=i*2*Math.PI/n,q=(i+1)*2*Math.PI/n,b=[Math.cos(p),-1,Math.sin(p)],c=[Math.cos(q),-1,Math.sin(q)],d=[top*Math.cos(q),1,top*Math.sin(q)],e=[top*Math.cos(p),1,top*Math.sin(p)];a.push([b,e,d],[b,d,c],[[0,-1,0],b,c]);if(top)a.push([[0,1,0],d,e])}return mesh(a)}
-const B=box(),S=sphere(),C=cone(),T=cone(10,.66);function rgb(hex){return [(hex>>16&255)/255,(hex>>8&255)/255,(hex&255)/255]}
-let bound=null;function draw(m,mat,color,glow=0){if(bound!==m){gl.bindBuffer(gl.ARRAY_BUFFER,m.b);gl.vertexAttribPointer(ap,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(an,3,gl.FLOAT,false,24,12);bound=m}gl.uniformMatrix4fv(U.uM,false,mat);gl.uniform3fv(U.uColor,rgb(color));gl.uniform1f(U.uGlow,glow);gl.drawArrays(gl.TRIANGLES,0,m.count)}
-let stat=[],obstacles=[],trees=[],clouds=[],pollen=[];const obj=(m,x,y,z,sx,sy,sz,color,r=0,rx=0,rz=0)=>({m,mat:model(x,y,z,sx,sy,sz,r,rx,rz),color});const add=(...a)=>stat.push(obj(...a));let seed=4217;function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}const range=(a,b)=>mix(a,b,rand());
-const path=z=>2.4*Math.sin((z+3)*.13);const gateZ= -19,gateX=path(gateZ);const endZ=-25;
-// World: fixed finite discovery area; real perspective provides near/far parallax.
-add(B,0,-.45,-8,23,.45,38,0x537c45);
-function roadWidth(z){return 1.75+.085*Math.sin(z*.81)+.05*Math.sin(z*2.1)}
-function ribbon(inner,outer,y,side=0){let tris=[];function p(z,k){return [path(z)+k*roadWidth(z),y,z]}
-for(let z=18;z>-37;z-=.24){let n=z-.24,l=side===0?-outer:side<0?-outer:inner,h=side===0?outer:side<0?-inner:outer;let a=p(z,l),b=p(z,h),c=p(n,l),d=p(n,h);tris.push([a,b,c],[b,d,c])}return mesh(tris)}
-add(ribbon(0,1,.025),0,0,0,1,1,1,0xb4a17a);
-for(let side of [-1,1])add(ribbon(1,1.13,.014,side),0,0,0,1,1,1,0x82945a);
-for(let z=17;z>-37;z-=1.1)rand();
-for(let i=0;i<66;i++){let z=range(-35,18),x=range(-23,23);if(Math.abs(x-path(z))<3.2||Math.hypot(x-gateX,z-gateZ)<4.2)continue;let h=range(3.4,6.8),w=range(.8,1.55),r=range(0,6.28);trees.push({x,z,h,w,r,phase:range(0,6.28)});obstacles.push({x,z,r:.52});add(T,x,h*.39,z,.25,h*.39,.26,0x674b35,r);add(S,x+.15,.18,z,.65,.19,.5,0x45583a)}
-for(let i=0;i<100;i++){let z=range(-35,19),x=range(-21,21);if(Math.abs(x-path(z))<2.25||Math.hypot(x-gateX,z-gateZ)<3.4)continue;let s=range(.15,.43);add(S,x,s*.5,z,s,s*.65,s*1.1,rand()>.5?0x79994c:0x436a3f);if(rand()>.75)add(S,x,s*1.4,z,.09,.09,.09,0xe4c772)}
-for(let i=0;i<20;i++){let z=range(-30,12),x=path(z)+(rand()>.5?1:-1)*range(3,8),s=range(.32,.8);if(Math.hypot(x-gateX,z-gateZ)<3.6)continue;add(S,x,s*.48,z,s,s*.65,s*.85,0x7b887b,rand()*6);obstacles.push({x,z,r:s*.8})}
-// Batched grass geometry, independent random stream.
-let grassSeed=93814;function gr(){grassSeed=(Math.imul(grassSeed,1664525)+1013904223)>>>0;return grassSeed/4294967296}
-let grass=[[],[],[]];for(let i=0;i<520;i++){
-let z=-34+gr()*50,side=gr()>.5?1:-1,x=path(z)+side*(2.10+gr()*5);
-if(Math.hypot(x-gateX,z-gateZ)<3.5)continue;
-for(let k=0;k<4;k++){let ang=gr()*Math.PI*2,h=.12+gr()*.27,w=.025+gr()*.025,ox=x+(gr()-.5)*.22,oz=z+(gr()-.5)*.22;
-let a=[ox-Math.cos(ang)*w,.012,oz-Math.sin(ang)*w],b=[ox+Math.cos(ang)*w,.012,oz+Math.sin(ang)*w],c=[ox+Math.sin(ang)*h*.35,h,oz-Math.cos(ang)*h*.35];grass[i%3].push([a,b,c],[b,a,c])}}
-for(let i=0;i<3;i++)add(mesh(grass[i]),0,0,0,1,1,1,[0x476c37,0x718b45,0x8e9a52][i]);
-// Gate: separate animated door panels, articulated by independent position.
-for(let s of [-1,1]){add(B,gateX+s*1.85,.22,gateZ,.64,.22,.65,0x666e65);for(let j=0;j<4;j++)add(B,gateX+s*1.85,.65+j*.64,gateZ,.49,.31,.51,j%2?0x78867b:0x8a9688,s*.025);add(B,gateX+s*1.85,3.0,gateZ,.69,.2,.64,0xa3ae98);add(S,gateX+s*1.85,3.37,gateZ,.25,.25,.25,0xead480);add(B,gateX+s*1.85,1.62,gateZ+.55,.11,.28,.04,0xe7c96b)}
-add(B,gateX,3.35,gateZ,2.42,.33,.57,0x899487);add(B,gateX,3.72,gateZ,1.95,.14,.49,0xb7bd9d);add(B,gateX,3.39,gateZ+.61,.48,.25,.06,0x4b6a5b);add(B,gateX,3.39,gateZ+.69,.23,.09,.03,0xf5ce74,0,0,Math.PI/4);
-for(let s of [-1,1])for(let i=0;i<4;i++){let x=gateX+s*(2.6+i*.85);add(S,x,.5,gateZ,.7,.6,.65,0x647a62);obstacles.push({x,z:gateZ,r:.65})}
-for(let i=0;i<9;i++){let x=range(-55,55),z=range(-74,-44),h=range(7,16);add(C,x,h-2,z,range(8,15),h,range(7,12),i%2?0x789988:0x769087,range(0,6))}
-for(let i=0;i<8;i++)clouds.push({x:range(-45,45),z:range(-55,-18),y:range(13,19),w:range(2.8,5.2)});for(let i=0;i<65;i++)pollen.push({x:range(-13,13),z:range(-32,15),y:range(.4,5),phase:range(0,6.28),s:range(.024,.055)});
-let player={x:path(8),z:8,y:0,vy:0,r:Math.PI}, pet={x:player.x+1.95,z:player.z,r:0,y:2.12,bank:0,phase:0},eye=[player.x,5,player.z+7],keys={},jo=[0,0],opened=false,finished=false,door=0,wide=0,wideTarget=0,started=false,paused=false,step=0,time=0,near=false,wrong=0;
-function part(base,m,x,y,z,sx,sy,sz,col,rx=0,rz=0,glow=0){draw(m,mul(base,model(x,y,z,sx,sy,sz,0,rx,rz)),col,glow)}
-// Character identity: reference curly-haired explorer, slate shirt, orange scarf, tan shorts, leather boots.
-function hero(){
-const base=model(player.x,player.y,player.z,1,1,1,player.r),sw=Math.sin(step)*.48,bob=Math.abs(Math.sin(step))*.024;
-const skin=0xf3b57e,shirt=0x53667b,shorts=0xb89a68,leather=0x815333,gold=0xdba94a;
-for(let side of [-1,1]){
-let leg=mul(base,model(side*.145,.69,0,1,1,1,0,side*sw));
-part(leg,S,0,-.115,0,.135,.20,.14,shorts);
-part(leg,B,side*.092,-.12,.015,.049,.105,.11,0xa78a59);
-part(leg,B,side*.10,-.055,.025,.052,.028,.108,0xc6a777);
-part(leg,S,0,-.315,0,.086,.165,.085,skin);
-part(leg,S,0,-.44,.005,.098,.075,.10,0xe9e4d7);
-part(leg,S,0,-.52,.035,.115,.13,.13,leather);
-part(leg,S,0,-.58,.096,.14,.094,.20,0x76482d);
-part(leg,B,0,-.645,.083,.137,.032,.178,0xb69261);
-for(let j=0;j<3;j++)part(leg,B,0,-.46-j*.035,.142+j*.02,.056,.008,.012,0xe8bf75,0,(j%2?1:-1)*.24);
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#18322c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Matematik Evreni"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><title>Matematik Evreni • Orman Laboratuvarı v0.12n</title><style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#18322c;color:#fff;font:14px system-ui}#world{position:absolute;inset:0;touch-action:none}#world canvas{display:block}#world:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 48%,rgba(11,26,23,.28) 100%)}#hud{position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;background:#15332cde;padding:12px 16px;border:1px solid #87a58b55;border-radius:14px;max-width:70%}h1{font-size:17px;margin:0 0 3px}#status{font-size:12px;color:#d0ddc8}#joy{position:absolute;left:20px;bottom:max(20px,env(safe-area-inset-bottom));width:136px;height:136px;border:2px solid #cadabb66;border-radius:50%;background:#112c25aa;touch-action:none}#knob{position:absolute;left:50%;top:50%;width:51px;height:51px;border:2px solid #d7e6ca;border-radius:50%;background:#abc294;transform:translate(-50%,-50%);pointer-events:none}#actions{position:absolute;bottom:max(20px,env(safe-area-inset-bottom));right:20px;display:grid;gap:8px}button,label.file{border:1px solid #adcdb766;background:#17382ee8;color:#fff;font:600 14px system-ui;padding:12px 16px;border-radius:14px;touch-action:none;user-select:none;cursor:pointer}button:active,button.active{background:#769c58}#setup{position:absolute;inset:0;background:#102920e8;display:grid;place-items:center;padding:20px}#setup article{max-width:470px;padding:24px;border:1px solid #d6bf76;border-radius:18px;background:#173b31;text-align:center}#setup h2{font-size:25px;color:#f5da93;margin:0 0 10px}.files{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:18px 0}.file input{display:none}#start{background:#acc77e;color:#162d20;width:100%}#start:disabled{opacity:.5}#message{font-size:13px;color:#e4d8b0;white-space:pre-wrap;overflow-wrap:anywhere}#top{position:absolute;right:12px;top:max(12px,env(safe-area-inset-top))}@media(max-height:450px){#joy{width:104px;height:104px}#actions{gap:5px}button{padding:9px 12px}#setup article{padding:12px}#setup h2{font-size:20px}}
+#ambience{position:absolute;right:12px;top:max(64px,calc(env(safe-area-inset-top) + 54px));display:grid;gap:5px}#ambience button{padding:7px 10px;font-size:12px} @media(max-height:450px){#ambience{top:47px}#ambience button{padding:5px 8px;font-size:11px}}
+#hud{left:max(12px,env(safe-area-inset-left));max-width:calc(100% - 120px)}#top,#ambience{right:max(12px,env(safe-area-inset-right))}#joy{left:max(20px,env(safe-area-inset-left))}#actions{right:max(20px,env(safe-area-inset-right))}#ambience{display:none;z-index:4;background:#15332cf5;border:1px solid #87a58b66;border-radius:14px;padding:10px;width:min(220px,calc(100vw - 40px));max-height:calc(100dvh - 90px);overflow:auto;touch-action:pan-y}#ambience.open{display:grid}#settings{position:absolute;right:max(12px,env(safe-area-inset-right));top:max(64px,calc(env(safe-area-inset-top) + 54px));padding:9px 12px}#ambience{top:max(108px,calc(env(safe-area-inset-top) + 98px))}#ambience label{font-size:12px;color:#e5ecd7;display:flex;justify-content:space-between;gap:6px;margin-top:5px}#musicVolume{width:100%;accent-color:#c3d99b;touch-action:pan-y;height:32px;margin:0}#setup{z-index:10;padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));overflow:auto}#setup article{max-height:100%;overflow:auto}.files{display:none}.files.manual{display:flex}#hands{display:none}@media(max-height:450px){#hud{padding:7px 10px}#hud h1{font-size:13px}#top{padding:7px 10px}#settings{top:max(47px,calc(env(safe-area-inset-top) + 36px));padding:7px 10px}#ambience{top:max(82px,calc(env(safe-area-inset-top) + 71px));max-height:calc(100dvh - 105px)}#joy{bottom:max(12px,env(safe-area-inset-bottom))}#actions{bottom:max(12px,env(safe-area-inset-bottom))}}@media(max-width:480px){#hud h1{font-size:13px}#hud{padding:8px 10px}#joy{width:116px;height:116px}}
+</style></head><body><div id="world"></div><div id="hud"><h1>Matematik Evreni · Orman Lab v0.12n</h1><div id="status">Karakter testi</div></div><button id="top">Kamera</button><button id="settings" aria-expanded="false" aria-controls="ambience">Ayarlar</button><div id="ambience"><button id="sound" aria-pressed="true">Doğa sesi: açık</button><button id="music" aria-pressed="true">Müzik: açık</button><label for="musicVolume">Müzik sesi <output id="musicPercent">14%</output></label><input id="musicVolume" type="range" min="0" max="100" value="14" step="1" aria-label="Müzik ses seviyesi"><button id="reflection" aria-pressed="true">Yansıma: açık</button><button id="details" aria-pressed="true">Orman yaşamı: açık</button></div><div id="joy"><div id="knob"></div></div><div id="actions"><button id="hands" aria-pressed="true" disabled>El: doğal</button><button id="crouch">Eğil</button><button id="jump">↑ Zıpla</button></div><div id="setup"><article><h2>Sinematik orman keşfi</h2><p>Gerçek Erdem ve Çiko GLB modelleri. Patikanın yakın çevresinde serbestçe keşfet. Joystick, yürüme, zıplama ve eğilme. Telefonda yatay kullanım önerilir.</p><div class="files"><label class="file">Erdem GLB<input type="file" id="erdemFile" accept=".glb"></label><label class="file">Çiko GLB<input type="file" id="cikoFile" accept=".glb"></label></div><p id="message">Three.js yükleniyor…</p><button id="start" disabled>Ormana gir</button></article></div><script src="music-data.js"></script><script src="music-player.js"></script><script src="motor.js"></script><script src="forest-art.js"></script><script src="forest.js"></script><script src="forest-life.js"></script><script src="forest-audio.js"></script><script src="erdem.data.js"></script><script src="ciko.data.js"></script><script>
+(async()=>{
+const $=id=>document.getElementById(id);try{
+if(!window.OrmanMotor)throw Error('motor.js bulunamadı. ZIP dosyasını tamamen çıkarın.');const {THREE,buildForest,GLTFLoader}=window.OrmanMotor;
+const mobile=matchMedia("(pointer: coarse)").matches;const renderer=new THREE.WebGLRenderer({antialias:!mobile,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1:1.7));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;$('world').append(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x98a992);scene.fog=new THREE.FogExp2(0x9aa891,.054);const cam=new THREE.PerspectiveCamera(48,1,.05,100);const hemi=new THREE.HemisphereLight(0xe8efe3,0x7f755f,2.25);scene.add(hemi);const sun=new THREE.DirectionalLight(0xffe0b0,2.9);sun.position.set(-9,15,-5);sun.castShadow=true;sun.shadow.mapSize.set(mobile?1024:2048,mobile?1024:2048);Object.assign(sun.shadow.camera,{left:-13,right:13,top:13,bottom:-13,near:.5,far:42});sun.shadow.bias=-.00026;sun.shadow.normalBias=.020;sun.shadow.camera.updateProjectionMatrix();scene.add(sun,sun.target);const fill=new THREE.DirectionalLight(0xc8d8cc,.58);fill.position.set(7,5,-8);scene.add(fill);
+const forest=window.buildCinematicForest(THREE,scene);
+const woodland=window.createWoodlandDetails(THREE,scene,forest),audio=window.createWoodlandAudio();
+const music=window.createForestMusic();
+let musicOn=music.enabled,musicStarted=false;
+$('musicVolume').value=String(music.volume);$('musicPercent').textContent=music.volume+'%';
+$('musicVolume').oninput=()=>{const n=Number($('musicVolume').value);music.setVolume(n);$('musicPercent').textContent=n+'%';};
+$('settings').onclick=()=>{const open=$('ambience').classList.toggle('open');$('settings').setAttribute('aria-expanded',String(open));};
+let soundOn=true,reflectionOn=!matchMedia('(pointer: coarse)').matches,detailsOn=true;
+function toggleLabel(id,txt,v){$(id).textContent=txt+': '+(v?'açık':'kapalı');$(id).setAttribute('aria-pressed',String(v));}
+woodland.setReflection(reflectionOn);toggleLabel('reflection','Yansıma',reflectionOn);
+$('sound').onclick=async()=>{soundOn=!soundOn;audio.setEnabled(soundOn);if(soundOn)await audio.unlock();toggleLabel('sound','Doğa sesi',soundOn);};
+function syncMusic(){toggleLabel('music','Müzik',musicOn);music.setEnabled(musicOn);if(musicStarted&&musicOn)music.unlock();}
+$('music').onclick=()=>{musicOn=!musicOn;syncMusic();};toggleLabel('music','Müzik',musicOn);
+$('reflection').onclick=()=>{reflectionOn=!reflectionOn;woodland.setReflection(reflectionOn);toggleLabel('reflection','Yansıma',reflectionOn);};
+$('details').onclick=()=>{detailsOn=!detailsOn;woodland.setEnabled(detailsOn);toggleLabel('details','Orman yaşamı',detailsOn);};
+const characters={};const loader=new GLTFLoader();const player=new THREE.Group(),bird=new THREE.Group();scene.add(player,bird);// Characters cast only the directional light shadow; no duplicate ground discs.
+const angleDiff=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+// Only the morph weight changes; no joint or animation updates are added.
+let relaxedHands=true;
+function setHandPose(){
+ const c=characters.erdem;let found=false;
+ if(c)c.wrapper.traverse(o=>{const i=o.morphTargetDictionary?.RelaxedFingers;if(Number.isInteger(i)&&o.morphTargetInfluences){o.morphTargetInfluences[i]=relaxedHands?1:0;found=true;}});
+ $('hands').disabled=!found;$('hands').textContent=found?(relaxedHands?'El: doğal':'El: orijinal'):'El: özgün model';$('hands').setAttribute('aria-pressed',String(relaxedHands&&found));
 }
-part(base,S,0,.69,0,.275,.15,.18,shorts);
-part(base,S,0,.98+bob,0,.29,.34,.20,shirt);
-part(base,B,0,.73,.015,.245,.039,.17,0x775034);
-part(base,B,0,.73,.191,.067,.052,.018,gold);
-part(base,B,0,.73,.205,.042,.03,.009,leather);
-for(let side of [-1,1]){
-let arm=mul(base,model(side*.29,1.13+bob,0,1,1,1,0,-side*sw*.85,side*.13));
-part(arm,S,0,-.075,0,.108,.16,.103,shirt);
-part(arm,S,0,-.19,0,.094,.045,.094,0xc1c2bd);
-part(arm,S,0,-.285,.025,.078,.135,.077,skin,-.12);
-part(arm,S,0,-.40,.043,.083,.083,.075,skin);
+$('hands').addEventListener('click',()=>{relaxedHands=!relaxedHands;setHandPose();});
+function add(kind,g){const root=kind==='erdem'?player:bird;const old=characters[kind];if(old){root.remove(old.wrapper);old.mixer.stopAllAction()}const wrapper=new THREE.Group();wrapper.add(g.scene);if(kind==='erdem')g.scene.traverse(o=>{const i=o.morphTargetDictionary?.RelaxedFingers;if(Number.isInteger(i)&&o.morphTargetInfluences)o.morphTargetInfluences[i]=0;});g.scene.updateMatrixWorld(true);g.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});const box=new THREE.Box3().setFromObject(g.scene),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());if(!Number.isFinite(size.y)||size.y<.00001)throw Error('Geçersiz model');g.scene.position.set(-center.x,-box.min.y,-center.z);wrapper.scale.setScalar((kind==='erdem'?1.7:.60)/size.y);root.add(wrapper);const mixer=new THREE.AnimationMixer(g.scene);const clips=Object.fromEntries(g.animations.map(a=>[a.name,mixer.clipAction(a)]));const needed=kind==='erdem'?['Idle','Walk','Run','Takeoff','Jump','Land','Crouch','CrouchWalk']:['Fly','Glide','Perch'];if(needed.some(n=>!clips[n])){root.remove(wrapper);throw Error('Hareket klipleri bulunan GLB dosyası gerekli: '+needed.join(', '))}
+const bones={};g.scene.traverse(o=>{if(o.isBone)bones[o.name]=o});
+const rest={};for(const [n,b] of Object.entries(bones))rest[n]={x:b.rotation.x,y:b.rotation.y,z:b.rotation.z};
+characters[kind]={wrapper,mixer,clips,active:null,bones,rest};state(kind,kind==='erdem'?'Idle':'Fly',0);if(kind==='erdem')setHandPose();refresh()}
+function state(k,n,fade=.16){const c=characters[k];if(!c||c.active===n)return;const a=c.clips[n],prev=c.active&&c.clips[c.active];if(!a)return;
+const locomotion=['Walk','Run','CrouchWalk'];const phase=prev&&locomotion.includes(c.active)&&locomotion.includes(n)?(prev.time/prev.getClip().duration)%1:0;
+const once=['Takeoff','Jump','Land'].includes(n);a.reset().setEffectiveTimeScale(1).setEffectiveWeight(1);a.setLoop(once?THREE.LoopOnce:THREE.LoopRepeat,once?1:Infinity);a.clampWhenFinished=once;a.time=phase*a.getClip().duration;a.play();
+for(const other of Object.values(c.clips))if(other!==a&&other!==prev)other.stop();if(prev){if(fade)prev.crossFadeTo(a,fade,false);else prev.stop()}c.active=n;}
+function refresh(){let h=!!characters.erdem,b=!!characters.ciko;$('message').textContent='Erdem: '+(h?'hazır':'GLB seç')+' | Çiko: '+(b?'hazır':'GLB seç');$('start').disabled=!(h&&b)}
+for(let n of ['erdem','ciko']){$(n+'File').onchange=async e=>{try{let f=e.target.files[0];if(f)add(n,await loader.parseAsync(await f.arrayBuffer(),''))}catch(err){$('message').textContent=err.message}}}
+refresh();
+(async()=>{for(const n of ['erdem','ciko']){try{const encoded=window.OrmanModels?.[n];if(!encoded)throw Error(n+' model dosyası eksik');const raw=atob(encoded),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);delete window.OrmanModels[n];const g=await loader.parseAsync(bytes.buffer,'');if(!characters[n])add(n,g);}catch(e){document.querySelector('.files').classList.add('manual');$('message').textContent='Model yüklenemedi: '+e.message+' — GLB dosyasını elle seçebilirsiniz.';console.error(e);}}})();
+let active=false,crouching=false,vy=0,jumpY=0,theta=0,view=0,jo=[0,0],jid=null,keys={},stage='ground',stageTime=0,speedX=0,speedZ=0;
+const JUMP={prep:.38,air:.96,land:.50,height:.86,speed:2.12};
+let jumpDX=0,jumpDZ=1,jumpStartSpeed=0;
+function jumpHeight(t){const u=clamp(t/JUMP.air,0,1);return 4*JUMP.height*u*(1-u);}
+function jumpPrepSpeed(t,start){const u=clamp((t/JUMP.prep-.58)/.42,0,1);return start+(JUMP.speed-start)*u*u*(3-2*u);}
+function jumpClip(name,fade,duration){state('erdem',name,fade);characters.erdem?.clips[name]?.setDuration(duration);}
+$('start').onclick=()=>{active=true;$('setup').style.display='none';if(soundOn)audio.unlock();musicStarted=true;syncMusic();};function jump(){if(!active||stage!=='ground'||crouching)return;
+ const x=jo[0]+(+!!keys.KeyD)-(+!!keys.KeyA),z=jo[1]+(+!!keys.KeyS)-(+!!keys.KeyW),m=Math.hypot(x,z);
+ // Direction is captured at jump press. With no input, jump in the direction Erdem faces.
+ jumpDX=m>.09?x/m:Math.sin(player.rotation.y);jumpDZ=m>.09?z/m:Math.cos(player.rotation.y);
+ jumpStartSpeed=clamp(speedX*jumpDX+speedZ*jumpDZ,0,1.44);
+ stage='takeoff';stageTime=0;jumpClip('Takeoff',.13,JUMP.prep);
+}function crouch(){if(!active||stage!=='ground')return;crouching=!crouching;$('crouch').classList.toggle('active',crouching)}function action(id,f){$(id).addEventListener('pointerdown',e=>{e.preventDefault();f()});$(id).addEventListener('click',e=>{if(e.detail===0&&!e.pointerType)f()})}action('jump',jump);action('crouch',crouch);action('top',()=>view=(view+1)%3);
+const joy=$('joy');function moveJoy(e){const r=joy.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,m=r.width*.34,l=Math.max(m,Math.hypot(x,y));jo=[x/l,y/l];$('knob').style.transform='translate(calc(-50% + '+jo[0]*m+'px),calc(-50% + '+jo[1]*m+'px))'}joy.onpointerdown=e=>{if(jid!==null)return;e.preventDefault();jid=e.pointerId;joy.setPointerCapture(jid);moveJoy(e)};joy.onpointermove=e=>{if(e.pointerId===jid)moveJoy(e)};function clear(e){if(e&&e.pointerId!==jid)return;jid=null;jo=[0,0];$('knob').style.transform='translate(-50%,-50%)'}joy.onpointerup=joy.onpointercancel=joy.onlostpointercapture=clear;window.addEventListener('blur',()=>{keys={};clear()});window.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Space'){e.preventDefault();if(!e.repeat)jump()}if(e.code==='KeyC'&&!e.repeat)crouch()});window.addEventListener('keyup',e=>keys[e.code]=false);
+function resize(){renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}addEventListener('resize',resize);resize();cam.position.set(0,2.85,5.6);const clock=new THREE.Clock(),target=new THREE.Vector3(),desired=new THREE.Vector3();
+// Height is relative to Erdem facing, not camera. Jump altitude is intentionally ignored.
+let flightReady=false;
+// Random altitude goals along unwrapped orbital phase, not relative to the hero or camera.
+// Quintic interpolation makes altitude, slope and acceleration continuous at every waypoint.
+function createAltitudeCurve(rng=Math.random){
+ const knots=[{p:0,y:1.45}];let high=rng()<.5;
+ function ensure(p){while(knots[knots.length-1].p<p){
+   const last=knots[knots.length-1];
+   const y=high?1.78+.30*rng():.94+.32*rng();
+   knots.push({p:last.p+1.55+2.05*rng(),y});high=!high;
+ }}
+ return function(p){if(p<=0)return knots[0].y;ensure(p);let lo=0,hi=knots.length-1;
+   while(hi-lo>1){const mid=(lo+hi)>>1;if(knots[mid].p<=p)lo=mid;else hi=mid;}
+   const a=knots[lo],b=knots[hi],u=(p-a.p)/(b.p-a.p),w=u*u*u*(10+u*(-15+6*u));
+   return a.y+(b.y-a.y)*w;
+ };
 }
-part(base,S,0,1.28+bob,0,.128,.15,.12,skin);
-part(base,S,0,1.25+bob,.012,.195,.09,.175,0xd15b26);
-part(base,S,0,1.19+bob,.17,.16,.055,.065,0xb8451f,0,.23);
-part(base,S,0,1.11+bob,.18,.078,.10,.045,0xc95123,0,-.2);
-const head=mul(base,model(0,1.55+bob,.015,1,1,1));
-part(head,S,0,0,.035,.295,.32,.285,skin);
-for(let side of [-1,1]){
-part(head,S,side*.282,-.045,0,.071,.095,.064,skin);
-part(head,S,side*.119,.035,.266,.082,.10,.041,0xfff7e7);
-part(head,S,side*.119,.032,.298,.047,.063,.019,0x925326);
-part(head,S,side*.119,.032,.312,.027,.042,.011,0x251d18);
-part(head,S,side*.105,.055,.323,.012,.017,.007,0xffffff,0,0,.4);
-part(head,S,side*.119,.155,.255,.087,.024,.024,0x4d2d1d,0,side*.16);
+const flightHeight=createAltitudeCurve();
+function flightPoint(phase){
+ const radius=1.26 + .12*Math.sin(.43*phase+.6) + .06*Math.sin(1.11*phase+1.7);
+ const x=(radius+.06*Math.sin(.7*phase))*Math.sin(phase);
+ const z=(radius-.08+.03*Math.cos(.5*phase))*Math.cos(phase);
+ return [x,flightHeight(phase),z];
 }
-part(head,S,0,-.045,.301,.05,.047,.065,0xf2a56c);
-part(head,S,0,-.133,.269,.079,.014,.019,0x9f5436);
-part(head,S,0,.10,-.10,.307,.305,.25,0x4d3022);
-for(let j=0;j<3;j++){let y=-.02+j*.115,rad=j===2?.245:.278;
-for(let k=0;k<10;k++){let t=Math.PI*.40+k*(Math.PI*1.20/9);part(head,S,rad*Math.sin(t),y,rad*Math.cos(t)-.05,.082,.078,.084,(k+j)%3===0?0x69452c:0x4d3022,0,0)}}
-for(let k=0;k<6;k++){let t=k*Math.PI/3;part(head,S,.17*Math.sin(t),.27,.15*Math.cos(t)-.04,.095,.085,.095,k%2?0x69452c:0x533321);}
-for(let k=0;k<5;k++)part(head,S,(k-2)*.102,.225,.145,.08,.085,.09,0x5c3925);
-part(head,S,0,.17,-.04,.324,.045,.277,leather);
-for(let side of [-1,1]){
-part(head,S,side*.111,.304,.12,.115,.076,.074,0x92602f,-.45);
-part(head,S,side*.111,.33,.158,.106,.060,.056,gold,-.45);
-part(head,S,side*.111,.351,.18,.079,.042,.038,0x44b6e9,-.45,0,.10);
+function flightStep(phase,dt){
+ const h=.002,a=flightPoint(phase-h),b=flightPoint(phase+h);
+ const derivative=Math.hypot(...b.map((v,i)=>(v-a[i])/(2*h)));
+ return phase+1.14*dt/Math.max(.5,derivative);
 }
-part(head,B,0,.31,.15,.038,.018,.032,gold);
-part(base,S,0,1.01+bob,-.27,.255,.32,.165,leather);
-part(base,S,0,.91+bob,-.415,.18,.19,.061,0x93653e);
-part(base,B,0,.98+bob,-.472,.04,.06,.015,gold);
-for(let side of [-1,1]){
-part(base,S,side*.19,1.02+bob,.155,.034,.25,.036,leather,0,side*.17);
-part(base,S,side*.235,1.05+bob,-.245,.047,.24,.05,0x9d7146);
+function poseCiko(){
+ const c=characters.ciko;if(!c)return;const b=c.bones,r=c.rest,glide=(c.active==='Glide');
+ if(b.Foot_L){b.Foot_L.rotation.x=r.Foot_L.x-(glide?.52:.82);b.Foot_L.rotation.y=r.Foot_L.y-.05;b.Foot_L.rotation.z=r.Foot_L.z+.07;}
+ if(b.Foot_R){b.Foot_R.rotation.x=r.Foot_R.x-(glide?.52:.82);b.Foot_R.rotation.y=r.Foot_R.y+.05;b.Foot_R.rotation.z=r.Foot_R.z-.07;}
+ if(b.Tail){b.Tail.rotation.x=r.Tail.x+(glide?.18:.09);}
+ if(b.Head){b.Head.rotation.x=r.Head.x-(glide?.04:.08);}
 }
-// horizontal rolled blanket and compass
-part(base,T,0,1.34+bob,-.29,.107,.255,.107,0xc4a577,0,Math.PI/2);
-for(let side of [-1,1]){part(base,S,side*.257,1.34+bob,-.29,.025,.092,.092,0xcab28b);part(base,S,side*.274,1.34+bob,-.29,.017,.049,.049,0x8f7754)}
-part(base,S,0,1.06+bob,.217,.082,.09,.031,gold);
-part(base,S,0,1.06+bob,.244,.062,.069,.014,0xf5e4b4);
-part(base,B,0,1.06+bob,.258,.009,.042,.008,0x345466,0,-.48);
+function updateFlight(dt){
+ // Flight altitude is independent of facing, camera and jumpY.
+ theta=flightStep(theta,dt);
+ const p=flightPoint(theta),n=flightPoint(theta+.012),a=flightPoint(theta-.012);
+ bird.position.set(player.position.x+p[0],p[1],player.position.z+p[2]);
+ const dx=n[0]-a[0],dy=n[1]-a[1],dz=n[2]-a[2];
+ const yaw=Math.atan2(dx,dz);
+ const flightPitch=characters.ciko?.active==='Glide' ? -.22 : -.34;
+ const pitch=clamp(flightPitch-Math.atan2(dy,Math.hypot(dx,dz))*.18,-.48,-.08);
+ const bank=clamp(-dx*.10,-.14,.14);
+ if(!flightReady){bird.rotation.y=yaw;bird.rotation.x=pitch;bird.rotation.z=bank;flightReady=true;}
+ else {
+   bird.rotation.y+=angleDiff(yaw,bird.rotation.y)*(1-Math.exp(-dt*8));
+   bird.rotation.x+=(pitch-bird.rotation.x)*(1-Math.exp(-dt*4.6));
+   bird.rotation.z+=(bank-bird.rotation.z)*(1-Math.exp(-dt*4.6));
+ }
 }
-// Ciko: stylized flying parrot with independently articulated blue wings.
-function companion(){
-let flap=Math.sin(time*12),base=model(pet.x,pet.y,pet.z,.78,.78,.78,pet.r,0,pet.bank);
-const blue=0x2169ac,yellow=0xf8c53c,gold=0xd4a044,leather=0x835333;
-part(base,S,0,-.015,0,.235,.31,.22,blue,-.12);
-part(base,S,0,-.03,.122,.191,.265,.135,yellow);
-part(base,S,0,.30,.025,.245,.25,.225,blue);
-part(base,S,0,.29,.14,.214,.207,.15,yellow);
-part(base,S,0,.27,.29,.105,.103,.114,0x353330);
-part(base,S,0,.22,.35,.083,.099,.083,0x292724,-.2);
-part(base,C,0,.16,.375,.052,.071,.048,0x292724,Math.PI-.25);
-for(let side of [-1,1]){
-part(base,S,side*.138,.325,.207,.089,.098,.057,0xfff8e9);
-part(base,S,side*.148,.325,.25,.048,.062,.023,0x8a4e29);
-part(base,S,side*.15,.326,.27,.031,.043,.016,0x282321);
-part(base,S,side*.139,.349,.284,.013,.017,.008,0xffffff,0,0,.3);
-part(base,S,side*.135,.427,.195,.074,.019,.023,0x5c3a23,0,side*.17);
-part(base,S,side*.10,.49,.10,.108,.07,.058,leather,-.4);
-part(base,S,side*.10,.513,.135,.100,.058,.048,gold,-.4);
-part(base,S,side*.10,.53,.15,.074,.041,.033,0x53b9eb,-.4,0,.15);
-let wing=mul(base,model(side*.18,.05,-.012,1,1,1,0,-.10,side*(.13+flap*.60)));
-part(wing,S,side*.23,0,-.025,.30,.092,.19,0x287fc2);
-for(let j=0;j<5;j++)part(wing,S,side*(.32+j*.06),-.018,-.075-j*.044,.22-j*.012,.036,.069,j%2?0x358fd4:0x1d65ac);
-part(base,S,side*.085,-.282,.045,.038,.075,.038,0xe28c27);
-for(let j=-1;j<=1;j++)part(base,S,side*.085+j*.023,-.343,.09,.017,.022,.053,0xec9b31,0,j*.15);
+// Apply only the previously accepted foot correction. Arm and wrist transforms
+// belong exclusively to the AnimationMixer, with no frame-wise additions.
+function alignFeet(actual){
+ const c=characters.erdem;if(!c)return;const b=c.bones,r=c.rest,active=c.active||'Idle';
+ const loco=active==='Walk'||active==='Run'||active==='CrouchWalk';
+ const t=clock.elapsedTime;
+ const moveAmt=clamp(actual/.95,0,1);
+ const amount=loco?moveAmt:0.25+.15*Math.sin(t*1.6);
+ if(b.Foot_L){b.Foot_L.rotation.y=r.Foot_L.y+0.08*amount;b.Foot_L.rotation.z=r.Foot_L.z-0.03*amount;}
+ if(b.Foot_R){b.Foot_R.rotation.y=r.Foot_R.y-0.08*amount;b.Foot_R.rotation.z=r.Foot_R.z+0.03*amount;}
 }
-part(base,S,0,.40,-.045,.252,.044,.212,leather);
-part(base,B,0,.50,.14,.035,.018,.027,gold);
-for(let j=-2;j<=2;j++)part(base,S,j*.05,-.21,-.35,.052,.035,.34-Math.abs(j)*.034,j===0?0x175b98:0x277ec2,-.4);
+// Keep the last facing direction while stationary; follow intended travel only.
+// A bounded shortest-arc turn cannot overshoot or accumulate full rotations.
+function updateFacing(yaw,x,z,m,actual,dt){
+ if(m<.09||actual<=.035||dt<=0)return yaw;
+ const targetYaw=Math.atan2(x,z),diff=angleDiff(targetYaw,yaw);
+ if(Math.abs(diff)<.001)return targetYaw;
+ const step=Math.sign(diff)*Math.min(Math.abs(diff)*(1-Math.exp(-dt*10)),dt*5.5);
+ return angleDiff(yaw+step,0);
 }
-// Side-biased orbit; quick and elevated foreground crossing.
-// Constant-speed circle in a tilted plane, relative to Erdem. Near-camera pass is higher, not faster.
-function updateCompanion(dt){
-const radius=1.95, tilt=.66, rate=.65;
-pet.phase=(pet.phase+dt*rate)%(Math.PI*2);
-const a=pet.phase,cs=Math.cos(a),sn=Math.sin(a);
-pet.x=player.x+radius*cs;
-pet.z=player.z+radius*Math.cos(tilt)*sn;
-pet.y=player.y+2.12+radius*Math.sin(tilt)*sn;
-const heading=Math.atan2(-Math.sin(a),Math.cos(tilt)*Math.cos(a));
-const delta=Math.atan2(Math.sin(heading-pet.r),Math.cos(heading-pet.r));
-pet.r+=delta*(1-Math.exp(-dt*10));
-pet.bank=-.12*Math.cos(a);
-}
-function blocked(x,z){if(z>13||z< -28||Math.abs(x-path(z))>7.2)return true;for(let o of obstacles)if(Math.hypot(x-o.x,z-o.z)<o.r+.26)return true;if(Math.abs(z-gateZ)<.7){if(!opened||door<.95){if(Math.abs(x-gateX)<2.45)return true}if(Math.abs(x-gateX)>1.33)return true}return false}
-function reset(){player.x=path(8);player.z=8;player.y=player.vy=0;player.r=Math.PI;pet.x=player.x+1.95;pet.z=8;pet.r=0;pet.y=2.12;pet.bank=0;pet.phase=0;eye=[player.x,5,15];opened=finished=false;door=wide=wideTarget=0;step=0;wrong=0;paused=false;clearJoystick();keys={};$('objective').textContent='Işıklı taş geçidi bul';$('feedback').textContent='';$('choices').querySelectorAll('button').forEach(b=>b.disabled=false);$('quiz').style.display='none';$('hint').textContent='Joystick ile patikayı keşfet.';$('camera').textContent='◉ Geniş açı'}
-function jump(){if(started&&!paused&&player.y<=.001&&player.vy<=0)player.vy=5.0}function interact(){if(!started||paused)return;if(near&&!opened){paused=true;clearJoystick();$('quiz').style.display='flex'}else if(opened&&near)$('hint').textContent='Çiko: Geçit açıldı! İlerleyelim.';else $('hint').textContent='Çiko: Önce taş geçide yaklaş.'}
-$('start').onclick=()=>{started=true;$('intro').style.display='none'};$('reset').onclick=reset;// Independent pointer input: a second finger must not depend on synthetic click.
-function actionButton(id,action){const b=$(id);b.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;e.preventDefault();action()});b.addEventListener('click',e=>{if(e.detail===0&&!e.pointerType)action()})}
-actionButton('jump',jump);actionButton('interact',interact);actionButton('camera',()=>{wideTarget=1-wideTarget;$('camera').textContent=wideTarget?'◉ Normal açı':'◉ Geniş açı'});$('closeQuiz').onclick=()=>{paused=false;$('quiz').style.display='none'};
-$('choices').onclick=e=>{let b=e.target.closest('button');if(!b||opened)return;if(b.dataset.a==='7'){opened=true;$('feedback').textContent='Doğru! Tabanlar aynı olduğunda üsler toplanır: 3 + 4 = 7.';$('objective').textContent='Açılan geçitten ilerle';$('choices').querySelectorAll('button').forEach(x=>x.disabled=true)}else{wrong++;$('feedback').textContent=wrong===1?'Çiko: Tabanlar aynı! Çarparken üsleri toplamalısın.':'1. Adım: Taban 2 olarak kalır. 2. Adım: 3 ile 4’ü topla. Tekrar dene.'}};
-let jid=null;function joy(e){let r=$('joy').getBoundingClientRect(),mx=e.clientX-r.left-r.width/2,my=e.clientY-r.top-r.height/2,lim=r.width*.33,l=Math.hypot(mx,my),f=Math.min(1,lim/(l||1));jo=[mx*f/lim,my*f/lim];$('knob').style.transform=`translate(calc(-50% + ${mx*f}px),calc(-50% + ${my*f}px))`}$('joy').onpointerdown=e=>{if(jid!==null||(e.pointerType==='mouse'&&e.button!==0))return;e.preventDefault();jid=e.pointerId;$('joy').setPointerCapture(jid);joy(e)};$('joy').onpointermove=e=>{if(e.pointerId===jid)joy(e)};function clearJoystick(){let old=jid;jid=null;jo=[0,0];$('knob').style.transform='translate(-50%,-50%)';if(old!==null&&$('joy').hasPointerCapture(old))$('joy').releasePointerCapture(old)}function unjoy(e){if(e.pointerId===jid)clearJoystick()}$('joy').onpointerup=unjoy;$('joy').onpointercancel=unjoy;$('joy').onlostpointercapture=unjoy;
-window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ','w','a','s','d','e','W','A','S','D','E'].includes(e.key))e.preventDefault();keys[e.key.toLowerCase()]=true;if(!e.repeat&&e.key===' ')jump();if(!e.repeat&&e.key.toLowerCase()==='e')interact()});window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);window.addEventListener('blur',()=>{keys={};clearJoystick()});document.addEventListener('visibilitychange',()=>{if(document.hidden){keys={};clearJoystick()}});
-function resize(){let d=Math.min(devicePixelRatio||1,1.5),w=Math.round(canvas.clientWidth*d),h=Math.round(canvas.clientHeight*d);if(w!==canvas.width||h!==canvas.height){canvas.width=w;canvas.height=h}gl.viewport(0,0,w,h)}
-function minimap(){let c=$('mini').getContext('2d'),w=170,h=170;const X=x=>85+x*5,Z=z=>20+(14-z)*3.3;c.clearRect(0,0,w,h);c.strokeStyle='#a7b688';c.lineWidth=14;c.lineCap='round';c.beginPath();for(let z=13;z>=-26;z-=.5){let x=X(path(z)),y=Z(z);z===13?c.moveTo(x,y):c.lineTo(x,y)}c.stroke();c.fillStyle=opened?'#8ee2a1':'#f3c66f';c.fillRect(X(gateX)-8,Z(gateZ)-3,16,6);c.fillStyle='#f5f4e9';c.beginPath();c.arc(X(player.x),Z(player.z),5,0,Math.PI*2);c.fill();c.fillStyle='#65b5ee';c.beginPath();c.arc(X(pet.x),Z(pet.z),3,0,Math.PI*2);c.fill()}
-let prev=performance.now();function frame(now){let dt=Math.min((now-prev)/1000,.045);prev=now;time+=dt;resize();if(started&&!paused){let dx=jo[0]+(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),dz=jo[1]+(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0),mag=Math.hypot(dx,dz);if(mag>.06){let f=4.0*dt/Math.max(1,mag),x=player.x+dx*f,z=player.z+dz*f;if(!blocked(x,player.z))player.x=x;if(!blocked(player.x,z))player.z=z;let target=Math.atan2(dx,dz),dif=Math.atan2(Math.sin(target-player.r),Math.cos(target-player.r));player.r+=dif*Math.min(1,dt*12);step+=dt*9*Math.min(1,mag)}else step=mix(step,Math.round(step/Math.PI)*Math.PI,Math.min(1,dt*10));if(player.y>0||player.vy>0){player.y+=player.vy*dt;player.vy-=dt*12;if(player.y<=0){player.y=0;player.vy=0}}updateCompanion(dt);near=Math.hypot(player.x-gateX,player.z-gateZ)<4;door=mix(door,opened?1:0,1-Math.exp(-dt*2.6));if(opened&&player.z<gateZ-3&&!finished){finished=true;$('objective').textContent='✓ İlk deneme tamamlandı'}$('hint').textContent=finished?'Çiko: Başardık! İlk keşif tamamlandı.':near?opened?'Çiko: Geçit açılıyor!':'Çiko: Taş geçidi araştır!':'Patikayı takip et veya çevreyi keşfet.';}
-wide=mix(wide,wideTarget,1-Math.exp(-dt*4));let spread=1+.55*wide;let target=[player.x,1.10+player.y*.4,player.z-1.8];let desired=[player.x, target[1]+4.2/spread,target[2]+8.9/spread];for(let i=0;i<3;i++)eye[i]=mix(eye[i],desired[i],1-Math.exp(-dt*6));let fov=2*Math.atan(Math.tan(48*Math.PI/360)*spread);gl.clearColor(.59,.73,.64,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(U.uVP,false,mul(perspective(fov,canvas.width/canvas.height),view(eye,target)));gl.uniform3fv(U.uEye,eye);gl.uniform1f(U.uFog,.012);
-for(let o of stat)draw(o.m,o.mat,o.color);for(let tr of trees){let {x,z,h,w,r,phase}=tr,sway=Math.sin(time*.85+phase)*.045;draw(C,model(x,h*.79,z,w,h*.42,w,r,0,sway),0x345f43);draw(C,model(x+.03,h*1.05,z,w*.76,h*.31,w*.76,r+.6,0,sway),0x477e50);draw(C,model(x+.06,h*1.28,z,w*.49,h*.24,w*.49,r+1,0,sway),0x65915a)}for(let c of clouds){let x=((c.x+time*.42+60)%120)-60;for(let i=-1;i<=1;i++)draw(S,model(x+i*c.w*.8,c.y+Math.cos(i)*.45,c.z,c.w,c.w*.30,c.w*.58),0xe6ead5,.8)}
-for(let s of [-1,1]){let x=gateX+s*(.7+door*1.55);draw(B,model(x,1.52,gateZ,.68,1.44,.21),0x667a6e);for(let i=0;i<3;i++)draw(B,model(x, .7+i*.75,gateZ+.24,.52,.045,.045),0x9cae8a);draw(B,model(x,1.57,gateZ+.27,.13,.13,.04,0,0,Math.PI/4),opened?0xa8efaa:0xf4c66a,1)}
-// Ground-contact shadows, animated articulated models, bounded particle pool.
-draw(S,model(player.x,.075,player.z,.38,.017,.31),0x40513a);draw(S,model(pet.x,.074,pet.z,.20,.012,.21),0x465c42);hero();companion();for(let p of pollen){let x=((p.x+time*.24+13)%26)-13,z=p.z+Math.sin(time*.4+p.phase)*.5,y=p.y+Math.sin(time*1.2+p.phase)*.18;if(Math.abs(x-player.x)<10&&Math.abs(z-player.z)<15)draw(S,model(x,y,z,p.s,p.s,p.s),0xf5e5a4,1)}minimap();if($('start').disabled){$('start').disabled=false;$('start').style.opacity='1';$('bootStatus').textContent='';$('bootStatus').style.display='none'}requestAnimationFrame(frame)}
-canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();$('error').textContent='3D görüntü bağlantısı kesildi. Sayfayı yenile ve tekrar dene.';$('error').style.display='block'});
-requestAnimationFrame(frame);
-</script></body></html>
+
+renderer.setAnimationLoop(()=>{
+ const dt=Math.min(clock.getDelta(),.05);
+ if(active){
+  let x=jo[0]+(+!!keys.KeyD)-(+!!keys.KeyA),z=jo[1]+(+!!keys.KeyS)-(+!!keys.KeyW),len=Math.hypot(x,z)||1,m=Math.min(1,Math.hypot(x,z));
+  if(m<.09)m=0;
+  // Match travel speed to stride length; accelerate/brake instead of snapping.
+  const fullSpeed=crouching?.53:1.44;
+  const strength=m===0?0:(crouching?Math.max(.50,m):Math.max(.45,m));
+  const goalX=x/len*strength*fullSpeed,goalZ=z/len*strength*fullSpeed,k=1-Math.exp(-dt*(m?8:13));
+  if(stage==='takeoff'){
+   const sp=jumpPrepSpeed(stageTime+dt*.5,jumpStartSpeed);speedX=jumpDX*sp;speedZ=jumpDZ*sp;
+  }else if(stage==='air'){
+   speedX=jumpDX*JUMP.speed;speedZ=jumpDZ*JUMP.speed;
+  }else{
+   speedX+=(goalX-speedX)*k;speedZ+=(goalZ-speedZ)*k;
+  }
+  let v=Math.hypot(speedX,speedZ);
+  if(stage==='ground'&&!m&&v<.035){speedX=0;speedZ=0;v=0;}
+  const ox=player.position.x,oz=player.position.z;const [nx,nz]=forest.resolve(ox,oz,ox+speedX*dt,oz+speedZ*dt,jumpY);player.position.x=nx;player.position.z=nz;
+  const actual=dt>0?Math.hypot(player.position.x-ox,player.position.z-oz)/dt:0;
+  if(stage==='takeoff'||stage==='air')player.rotation.y=updateFacing(player.rotation.y,jumpDX,jumpDZ,1,Math.max(actual,.04),dt);
+  else player.rotation.y=updateFacing(player.rotation.y,x,z,m,actual,dt);
+  stageTime+=dt;
+  // Slower anticipation and landing, longer ballistic arc, and blended animation transitions.
+  if(stage==='takeoff'){jumpY=0;if(stageTime>=JUMP.prep){stage='air';stageTime-=JUMP.prep;jumpY=jumpHeight(stageTime);jumpClip('Jump',.13,JUMP.air);}}
+  else if(stage==='air'){jumpY=jumpHeight(stageTime);if(stageTime>=JUMP.air){jumpY=0;stage='land';stageTime-=JUMP.air;jumpClip('Land',.14,JUMP.land);}}
+  else if(stage==='land'&&stageTime>=JUMP.land){stage='ground';stageTime=0;}
+  player.position.y=jumpY;
+  if(stage==='ground'){
+   const name=crouching?(actual>.07?'CrouchWalk':'Crouch'):actual<.065?'Idle':'Walk';state('erdem',name,.18);
+   const a=characters.erdem?.clips[name];if(a&&['Walk','CrouchWalk'].includes(name)){const nominal={Walk:.82,CrouchWalk:.48}[name];a.setEffectiveTimeScale(THREE.MathUtils.clamp(actual/nominal,.28,name==='Walk'?1.80:1.40));}
+  }
+  // Alternate powered flight and short glides, with a crossfade.
+  const flightCycle=clock.elapsedTime%5.7;
+  state('ciko',flightCycle<4.35?'Fly':'Glide',.28);
+  for(const c of Object.values(characters))c.mixer.update(dt);
+  audio.update();
+  alignFeet(actual);
+  poseCiko();
+  const az=[0,Math.PI/2,Math.PI][view];
+  updateFlight(dt);
+  $('status').textContent=({Idle:'Bekleme',Walk:'Yürüme',Crouch:'Eğilme',CrouchWalk:'Eğilerek yürüme',Takeoff:'Sıçrama hazırlığı',Jump:'Zıplama',Land:'İniş'}[characters.erdem?.active]||'')+' · Çiko: '+(characters.ciko?.active==='Glide'?'Süzülme':'Yükselerek uçuş');
+  target.set(player.position.x,1.05,player.position.z);desired.set(target.x+Math.sin(az)*5.6,target.y+1.80,target.z+Math.cos(az)*5.6);desired.lerp(target,1-forest.cameraDistance(target,desired));cam.position.lerp(desired,1-Math.exp(-dt*9));cam.lookAt(target);
+ } else { const az=[0,Math.PI/2,Math.PI][view]; target.set(player.position.x,1.05,player.position.z);desired.set(target.x+Math.sin(az)*5.6,target.y+1.80,target.z+Math.cos(az)*5.6);desired.lerp(target,1-forest.cameraDistance(target,desired));cam.position.lerp(desired,1-Math.exp(-dt*9));cam.lookAt(target);}sun.target.position.set(player.position.x,0,player.position.z);sun.position.set(player.position.x-9,14,player.position.z-5);forest.update(clock.elapsedTime);woodland.update(clock.elapsedTime,cam);if(active)woodland.reflect(renderer,cam,clock.elapsedTime);renderer.render(scene,cam);
+});
+}catch(e){$('message').textContent='Motor açılamadı: '+e.message+' (WebGL ve tüm paket dosyaları gerekli)';}
+})();
+</script><script>if(location.protocol==='https:'&&'serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Çevrimdışı önbellek açılamadı',e)));}</script></body></html>

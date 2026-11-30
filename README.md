@@ -1,1 +1,9 @@
-# matematik-evreni-3d-lab
+# Matematik Evreni – Orman Lab v0.12n
+
+Bu depo bağımsız 3D orman laboratuvarıdır. Ana Matematik Evreni oyunu değildir.
+
+GitHub Pages: ana dalın kök klasörünü yayınlayın. Tüm ZIP dosyalarını değil, arşivden çıkarılmış dosyaları köke yükleyin.
+
+Safari: Paylaş → Ana Ekrana Ekle → (varsa) Web Uygulaması Olarak Aç → Ekle. İlk tam açılış internet gerektirir. Sonraki açılışlar için tarayıcı önbelleği hazırlanır; iOS önbelleği silebilir.
+
+Müzik: Ayarlar → Müzik sesi, %0–100; cihazda saklanır. Doğa sesi ayrı. Mobilde yansımalar varsayılan kapalı, gölge çözünürlüğü ve piksel oranı azaltılmıştır.

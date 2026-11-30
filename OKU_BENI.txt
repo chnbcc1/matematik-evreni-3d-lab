@@ -1,0 +1,5 @@
+MATEMATİK EVRENİ – ORMAN LAB v0.12n
+PC: ZIP dosyasını tamamen çıkarıp index.html dosyasını açın.
+Mobil: GitHub Pages üzerinden HTTPS ile açın, Safari Paylaş > Ana Ekrana Ekle.
+Ayarlar: müzik seviyesi %0–100 ve ayrı doğa sesi. Ayarlar cihazda saklanır.
+İlk açılışta modellerin yüklenmesi gerekir. Yatay kullanım önerilir.
