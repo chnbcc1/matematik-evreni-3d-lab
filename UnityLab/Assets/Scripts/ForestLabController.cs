@@ -1,0 +1,31 @@
+using System;
+using UnityEngine;
+using UnityEngine.Rendering;
+public sealed class ForestLabController:MonoBehaviour {
+ [Serializable] class Shape {public float x,z,r,h;}
+ [Serializable] class World {public Shape[] trunks,rocks;public float halfWidth=2.3f;}
+ public Transform erdem,ciko;public Camera followCamera;public TextAsset collision;
+ World world;Animation eAnim,bAnim;string eState,bState;Vector2 velocity,stick,jumpDir;Vector2 stickOrigin;int finger=-1,view;bool crouch;int stage;float stageTime,jumpY,fps,frame95;float[] frameTimes=new float[180];int sampleCount;float statTime;string report="Olcum hazirlaniyor";bool settings;
+ static float Path(float z)=>-2.1f*Mathf.Sin(z*.12f)-.48f*Mathf.Sin(z*.28f);
+ void Start(){Application.targetFrameRate=60;QualitySettings.vSyncCount=0;world=JsonUtility.FromJson<World>(collision.text);eAnim=erdem.GetComponentInChildren<Animation>();bAnim=ciko.GetComponentInChildren<Animation>();Play(eAnim,ref eState,"Idle",true,.16f);Play(bAnim,ref bState,"Fly",true,.2f);}
+ void Play(Animation a,ref string current,string clip,bool loop,float fade){if(a==null||a[clip]==null||current==clip)return;current=clip;a[clip].wrapMode=loop?WrapMode.Loop:WrapMode.ClampForever;a.CrossFade(clip,fade);}
+ void Jump(){if(stage!=0||crouch)return;jumpDir=velocity.sqrMagnitude>.01f?velocity.normalized:new Vector2(erdem.forward.x,erdem.forward.z);stage=1;stageTime=0;Play(eAnim,ref eState,"Takeoff",false,.13f);Duration("Takeoff",.38f);}
+ void Duration(string clip,float time){if(eAnim!=null&&eAnim[clip]!=null)eAnim[clip].speed=eAnim[clip].length/time;}
+ Vector2 Resolve(Vector2 p,Vector2 v){int steps=Mathf.Max(1,Mathf.CeilToInt(v.magnitude/.075f));v/=steps;for(int i=0;i<steps;i++){p+=v;p.y=Mathf.Clamp(p.y,-26,26);for(int k=0;k<2;k++){Push(ref p,world.trunks,false);Push(ref p,world.rocks,true);p.x=Mathf.Clamp(p.x,Path(p.y)-world.halfWidth,Path(p.y)+world.halfWidth);}p.y=Mathf.Clamp(p.y,-26,26);}return p;}
+ void Push(ref Vector2 p,Shape[] shapes,bool rock){if(shapes==null)return;foreach(var o in shapes){if(rock&&jumpY>o.h+.08f)continue;var d=p-new Vector2(o.x,o.z);var min=o.r+.29f;if(d.sqrMagnitude<min*min)p=new Vector2(o.x,o.z)+(d.sqrMagnitude<.000001f?Vector2.right:d.normalized)*min;}}
+ void InputFrame(){var safe=Screen.safeArea;float radius=Mathf.Min(safe.width,safe.height)*.12f;Vector2 center=new Vector2(safe.xMin+radius+18,safe.yMin+radius+18);foreach(var t in Input.touches){if(t.phase==TouchPhase.Began&&Vector2.Distance(t.position,center)<radius*1.5f&&finger<0){finger=t.fingerId;stickOrigin=center;}if(t.fingerId!=finger)continue;if(t.phase==TouchPhase.Ended||t.phase==TouchPhase.Canceled){finger=-1;stick=Vector2.zero;}else stick=Vector2.ClampMagnitude((t.position-stickOrigin)/radius,1);}
+ if(Input.GetKeyDown(KeyCode.Space))Jump();if(Input.GetKeyDown(KeyCode.C)&&stage==0)crouch=!crouch;if(Input.GetKeyDown(KeyCode.V))view=(view+1)%3;}
+ void Update(){InputFrame();float dt=Mathf.Min(Time.deltaTime,.08f);Vector2 keyboard=new Vector2((Input.GetKey(KeyCode.D)?1:0)-(Input.GetKey(KeyCode.A)?1:0),(Input.GetKey(KeyCode.W)?1:0)-(Input.GetKey(KeyCode.S)?1:0));var input=Vector2.ClampMagnitude(stick+keyboard,1);
+ var camForward=Vector3.ProjectOnPlane(followCamera.transform.forward,Vector3.up).normalized;var camRight=Vector3.ProjectOnPlane(followCamera.transform.right,Vector3.up).normalized;var dir=camRight*input.x+camForward*input.y;Vector2 target=new Vector2(dir.x,dir.z)*(crouch?.53f:1.44f);
+ velocity=Vector2.Lerp(velocity,target,1-Mathf.Exp(-dt*9));stageTime+=dt;
+ if(stage==1){jumpY=0;if(stageTime>=.38f){stage=2;stageTime-=.38f;Play(eAnim,ref eState,"Jump",false,.13f);Duration("Jump",.96f);}}
+ if(stage==2){velocity=jumpDir*2.12f;float u=Mathf.Clamp01(stageTime/.96f);jumpY=4*.86f*u*(1-u);if(u>=1){stage=3;stageTime=0;jumpY=0;Play(eAnim,ref eState,"Land",false,.14f);Duration("Land",.50f);}}
+ if(stage==3&&stageTime>=.50f){stage=0;stageTime=0;}
+ var pos=Resolve(new Vector2(erdem.position.x,erdem.position.z),velocity*dt);erdem.position=new Vector3(pos.x,jumpY,pos.y);if(velocity.sqrMagnitude>.004f)erdem.rotation=Quaternion.Slerp(erdem.rotation,Quaternion.LookRotation(new Vector3(velocity.x,0,velocity.y)),1-Mathf.Exp(-dt*10));
+ if(stage==0){string clip=crouch?(velocity.magnitude>.07f?"CrouchWalk":"Crouch"):(velocity.magnitude>.065f?"Walk":"Idle");Play(eAnim,ref eState,clip,true,.18f);if(eAnim&&eAnim[clip]!=null&&(clip=="Walk"||clip=="CrouchWalk"))eAnim[clip].speed=Mathf.Clamp(velocity.magnitude/(crouch?.48f:.82f),.28f,1.8f);}
+ float t=Time.time;var birdGoal=new Vector3(pos.x+1.2f*Mathf.Cos(t*.65f),1.7f+.45f*Mathf.Sin(t*.83f),pos.y+1.1f*Mathf.Sin(t*.65f));var diff=birdGoal-ciko.position;ciko.position=Vector3.Lerp(ciko.position,birdGoal,1-Mathf.Exp(-dt*3));if(diff.sqrMagnitude>.001f)ciko.rotation=Quaternion.Slerp(ciko.rotation,Quaternion.LookRotation(new Vector3(diff.x,0,diff.z)),1-Mathf.Exp(-dt*4));Play(bAnim,ref bState,t%5.7f<4.35f?"Fly":"Glide",true,.28f);
+ var focus=new Vector3(pos.x,1.05f,pos.y);float a=view*Mathf.PI/2;var desired=focus+new Vector3(Mathf.Sin(a)*5.6f,1.8f,-Mathf.Cos(a)*5.6f);followCamera.transform.position=Vector3.Lerp(followCamera.transform.position,desired,1-Mathf.Exp(-dt*9));followCamera.transform.LookAt(focus);
+ if(sampleCount<frameTimes.Length)frameTimes[sampleCount++]=Time.unscaledDeltaTime*1000;statTime+=Time.unscaledDeltaTime;if(statTime>=2&&sampleCount>0){Array.Sort(frameTimes,0,sampleCount);fps=sampleCount/statTime;frame95=frameTimes[Mathf.Clamp(Mathf.CeilToInt(sampleCount*.95f)-1,0,sampleCount-1)];report=$"{fps:F0} FPS | p95 {frame95:F0} ms";statTime=0;sampleCount=0;}}
+ void OnGUI(){var s=Screen.safeArea;float x=s.xMin,y=Screen.height-s.yMax,w=s.width,h=s.height;float k=Mathf.Clamp(Mathf.Min(w,h)/390,.85f,2.4f);GUI.skin.button.fontSize=Mathf.RoundToInt(15*k);GUI.skin.label.fontSize=Mathf.RoundToInt(14*k);GUI.Box(new Rect(x+12*k,y+10*k,245*k,62*k),"Unity URP Lab u0.1");GUI.Label(new Rect(x+20*k,y+32*k,225*k,30*k),report);if(GUI.Button(new Rect(x+w-95*k,y+12*k,83*k,42*k),"Kamera"))view=(view+1)%3;
+ if(GUI.Button(new Rect(x+w-104*k,y+h-110*k,92*k,45*k),"Egil")&&stage==0)crouch=!crouch;if(GUI.Button(new Rect(x+w-104*k,y+h-57*k,92*k,45*k),"Zipla"))Jump();float r=Mathf.Min(w,h)*.12f;GUI.Box(new Rect(x+18,y+h-18-2*r,2*r,2*r),"");GUI.Box(new Rect(x+18+r+r*stick.x-r*.38f,y+h-18-r-r*stick.y-r*.38f,r*.76f,r*.76f),"");}
+}

@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script><script src="/forest-art.js"></script><script src="/forest.js"></script><script type="module">
+import * as T from 'three';
+import { GLTFExporter } from '/node_modules/three/examples/jsm/exporters/GLTFExporter.js';
+import { mergeGeometries } from '/node_modules/three/examples/jsm/utils/BufferGeometryUtils.js';
+window.exportForest=async function(){
+ const scene=new T.Scene(),f=window.buildCinematicForest(T,scene),out=new T.Scene(),stats={groups:[],triangles:0};
+ const textures=new Set();scene.traverse(o=>{if(o.material)for(const k of ['map','normalMap','roughnessMap','alphaMap'])if(o.material[k])textures.add(o.material[k]);});
+ const deadline=performance.now()+20000;while([...textures].some(t=>!t.image)&&performance.now()<deadline)await new Promise(r=>setTimeout(r,50));
+ if([...textures].some(t=>!t.image))throw Error('Texture load failed');
+ const mat4=new T.Matrix4(),col=new T.Color(),white=new T.Color(1,1,1);
+ const hash=(x,z)=>{let a=Math.imul(Math.round(x*1000),73856093)^Math.imul(Math.round(z*1000),19349663);a=Math.imul(a^(a>>>16),0x45d9f3b);return ((a^(a>>>16))>>>0)/4294967296;};
+ function geometry(src,matrix,tint){const g=src.clone();for(const a of Object.keys(g.attributes))if(!['position','normal','uv','color'].includes(a))g.deleteAttribute(a);if(!g.index)g.setIndex(Array.from({length:g.attributes.position.count},(_,i)=>i));if(!g.attributes.normal)g.computeVertexNormals();const n=g.attributes.position.count;if(!g.attributes.uv)g.setAttribute('uv',new T.Float32BufferAttribute(new Float32Array(n*2),2));const colors=new Float32Array(n*3),old=g.attributes.color;for(let i=0;i<n;i++){colors[i*3]=(old?old.getX(i):1)*tint.r;colors[i*3+1]=(old?old.getY(i):1)*tint.g;colors[i*3+2]=(old?old.getZ(i):1)*tint.b;}g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.applyMatrix4(matrix);return g;}
+ function add(name,g,mat){const mesh=new T.Mesh(g,mat);mesh.name=name;out.add(mesh);const n=g.index.count/3;stats.triangles+=n;stats.groups.push({name,triangles:n});}
+ for(const o of scene.children){if(!o.isMesh||o.name==='Havada süzülen yapraklar'||o.material.isMeshBasicMaterial)continue;const mat=o.material.clone();mat.vertexColors=true;mat.onBeforeCompile=()=>{};mat.alphaMap=null;mat.roughnessMap=null;mat.metalness=0;mat.roughness=.93;if(o.material.alphaMap&&o.material.map){mat.transparent=false;mat.alphaTest=0;}
+ if(!o.isInstancedMesh){o.updateMatrixWorld(true);add(o.name||'Zemin ve patika',geometry(o.geometry,o.matrixWorld,white),mat);continue;}
+ const name=o.name,flower=/Çiçek|taç yaprak/i.test(name),crown=/sürgünleri|iğne yaprak|çalıları/i.test(name),plant=/Ot kümeleri|Eğrelti|rozet bitkileri|yapraklı bitkiler|Bitki/i.test(name),small=/kozalak|kuru yaprak|Mantar|palamut|ince dallar/i.test(name);
+ const buckets=new Map();
+ for(let i=0;i<o.count;i++){o.getMatrixAt(i,mat4);const x=mat4.elements[12],z=mat4.elements[14],d=Math.abs(x-f.pathCenter(z));const q=hash(x,z);const rate=flower?(d<5?.48:.18):crown?.32:plant?(d<5?.42:.16):small?.23:1;if(q>=rate)continue;if(Math.abs(z)>37||Math.abs(x)>30)continue;const key=Math.floor(x/10)+'_'+Math.floor(z/10);if(o.instanceColor)o.getColorAt(i,col);else col.copy(white);const g=geometry(o.geometry,mat4,col);if(!buckets.has(key))buckets.set(key,[]);buckets.get(key).push(g);}
+ for(const [key,gs] of buckets){const merged=mergeGeometries(gs,false);if(!merged)throw Error('Merge failed '+name);add(name+' '+key,merged,mat);for(const g of gs)g.dispose();}
+ }
+ const data=await new GLTFExporter().parseAsync(out,{binary:true,maxTextureSize:1024,onlyVisible:true});
+ const blob=new Blob([data],{type:'model/gltf-binary'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='forest.glb';a.click();
+ return {stats,collision:{trunks:f.trunks.map(v=>({...v,x:-v.x})),rocks:f.solidRocks.map(v=>({...v,x:-v.x})),halfWidth:f.halfWidth}};
+};
+</script>

@@ -1,0 +1,34 @@
+name: Export Unity forest assets
+on:
+  push:
+    branches: [unity-urp-lab]
+    paths: ['tools/unity-export.html','tools/unity-export.mjs','.github/workflows/unity-export.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false three@0.180.0 playwright@1.51.1
+      - run: |
+          python3 -m http.server 8090 > /tmp/unity-http.log 2>&1 &
+          node tools/unity-export.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unity-forest-assets
+          path: |
+            UnityLab/Assets/Models/forest.glb
+            UnityLab/Assets/Models/collision.json
+            UnityLab/forest-report.json
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add UnityLab/Assets/Models/forest.glb UnityLab/Assets/Models/collision.json UnityLab/forest-report.json
+          git diff --cached --quiet || git commit -m "Export checked Unity forest meshes and texture assets"
+          git push origin HEAD:unity-urp-lab
