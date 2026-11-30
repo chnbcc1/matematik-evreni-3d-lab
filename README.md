@@ -1,4 +1,4 @@
-# Matematik Evreni – Orman Lab v0.12q
+# Matematik Evreni – Orman Lab v0.12r
 
 Bu depo bağımsız 3D orman laboratuvarıdır. Ana Matematik Evreni oyunu değildir.
 
@@ -11,3 +11,5 @@ Müzik: Ayarlar → Müzik sesi, %0–100; cihazda saklanır. Doğa sesi ayrı. 
 Mobil: bölgesel ağaç çizimi, hafif bitki materyalleri, azaltılmış gölge ve çevre animasyonu yükü; otomatik kalite daha erken düşer.
 
 Mobil: doğal ekran yenileme döngüsü, kare zamanı %95 ölçümü, kararlı otomatik kalite, yakın alan gölgeleri.
+
+Mobil: hafif orman, azaltılmış çiçek ve bitki yoğunluğu, dokulu çapraz bitki yüzeyleri, tek yumuşak gölge ve karakter test modu. Bilgisayarda tam sahne korunur. Gerçek cihaz performansı henüz ölçülmemiştir.
