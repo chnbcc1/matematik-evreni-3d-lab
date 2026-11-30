@@ -45,7 +45,7 @@
   "gateTests": 82,
   "cross": 2,
   "maxOut": 0,
-  "version": "0.12n",
+  "version": "0.12o",
   "character_models_identical": true,
   "game_code_identical_except_version": false,
   "static_forest_instanced_placement_identical": true,
@@ -65,7 +65,7 @@
   "new_layer_simulated_frames": 600,
   "reflection_mock_passes": 55,
   "audio_mock_test": true,
-  "gameplay_logic_unchanged": true,
+  "gameplay_logic_unchanged": false,
   "audio": {
     "nature": [
       "wind",
@@ -85,5 +85,23 @@
     ],
     "ios_gain": "Web Audio GainNode"
   },
-  "mobile_webapp": true
+  "mobile_webapp": true,
+  "mobile_optimization": {
+    "scene_triangles_before": 4602492,
+    "balanced": 1994162,
+    "smooth": 1319306,
+    "sharp": 3724706,
+    "shadow_triangles_before": 2185116,
+    "shadow_triangles_smooth": 532310,
+    "ratio": [
+      1.3,
+      1.55,
+      1.8
+    ],
+    "simulated_auto_fallback": true,
+    "simulated_auto_recovery": true,
+    "gate_tests": 82,
+    "desktop_scene_unchanged": true,
+    "real_device_fps_test": false
+  }
 }
