@@ -45,7 +45,7 @@
   "gateTests": 82,
   "cross": 2,
   "maxOut": 0,
-  "version": "0.12p",
+  "version": "0.12q",
   "character_models_identical": true,
   "game_code_identical_except_version": false,
   "static_forest_instanced_placement_identical": true,
@@ -120,5 +120,20 @@
       1.55,
       1.8
     ]
+  },
+  "mobile_optimization_v3": {
+    "environment_triangles_at_spawn": 432241,
+    "environment_meshes_at_spawn": 95,
+    "previous_light_triangles": 602178,
+    "previous_light_meshes": 160,
+    "environment_dynamic_shadow_triangles_light": 0,
+    "character_shadows_retained": true,
+    "removed_frame_cap": true,
+    "p95_frame_time": true,
+    "simulated_auto_upgrade": true,
+    "simulated_auto_fallback": true,
+    "gate_tests": 82,
+    "desktop_geometry_unchanged": true,
+    "real_device_fps_test": false
   }
 }

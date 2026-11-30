@@ -1,9 +1,9 @@
 /* Mobile-only rendering budget. Does not modify characters, collisions or desktop scenery. */
 window.createMobileProfile=function(T,scene,renderer,sun,forest,mobile,resize){
  if(!mobile)return {tick(){},setMode(){},label:()=> 'Masaüstü · yüksek kalite'};
- const profiles=[{name:'Hafif',ratio:1.3,radius:11,plant:.29,flower:.48,crown:.32,small:.20,pollen:.32,shaft:.32},{name:'Akıcı',ratio:1.4,radius:15,plant:.40,flower:.65,crown:.45,small:.30,pollen:.45,shaft:.45},{name:'Dengeli',ratio:1.55,radius:20,plant:.55,flower:.78,crown:.60,small:.48,pollen:.62,shaft:.60},{name:'Net',ratio:1.8,radius:25,plant:.72,flower:.92,crown:.78,small:.65,pollen:.78,shaft:.78}];
- let level=1,mode='auto',lastX=Infinity,lastZ=Infinity,shadowTime=-1,windowTime=0,frames=0,fps=0,slow=0,fast=0;
- const statics=[],effects=[],motes=[];
+ const profiles=[{name:'Akıcı',ratio:1.3,radius:9,plant:.25,flower:.40,crown:.26,small:.16,pollen:.28,shaft:.28},{name:'Dengeli+',ratio:1.4,radius:13,plant:.36,flower:.56,crown:.39,small:.26,pollen:.40,shaft:.40},{name:'Dengeli',ratio:1.55,radius:20,plant:.55,flower:.78,crown:.60,small:.48,pollen:.62,shaft:.60},{name:'Net',ratio:1.8,radius:25,plant:.72,flower:.92,crown:.78,small:.65,pollen:.78,shaft:.78}];
+ let level=0,mode='auto',lastX=Infinity,lastZ=Infinity,shadowTime=-1,windowTime=0,frames=0,fps=0,slow=0,fast=0,p95=0,samples=[],lastChange=-Infinity,fxTime=-Infinity;
+ const statics=[],effects=[],motes=[],localMeshes=[];
  const woodTiles=[],materialCache=new Map();
  // Divide the merged tree mesh spatially; share vertex attributes, use local index buffers and bounds.
  const wood=scene.getObjectByName('Bağlantılı gövdeler ve dallar');
@@ -20,6 +20,7 @@ window.createMobileProfile=function(T,scene,renderer,sun,forest,mobile,resize){
  function stripLOD(g){if(stripCache.has(g))return stripCache.get(g);const a=g.attributes.position,rows=a.count/3,vertices=[],idx=[];if(!Number.isInteger(rows)||rows<5)return g;for(let i=0;i<rows;i++){if(i%2&&i!==rows-1)continue;for(let j=0;j<3;j++)vertices.push(a.getX(i*3+j),a.getY(i*3+j),a.getZ(i*3+j));}for(let r=1;r<vertices.length/9;r++)for(let j=0;j<2;j++){let a=(r-1)*3+j,b=a+3;idx.push(a,b,a+1,a+1,b,b+1);}const l=new T.BufferGeometry();l.setAttribute('position',new T.Float32BufferAttribute(vertices,3));l.setIndex(idx);l.computeVertexNormals();stripCache.set(g,l);return l;}
 
  const hash=(x,z)=>{let n=Math.imul(Math.round(x*1000),73856093)^Math.imul(Math.round(z*1000),19349663);n=Math.imul(n^(n>>>16),0x45d9f3b);return ((n^(n>>>16))>>>0)/4294967296;};
+ scene.updateMatrixWorld(true);
  scene.traverse(o=>{
   const name=o.name||'';
   if(o.isInstancedMesh&&name!=='Havada süzülen yapraklar'){
@@ -41,25 +42,28 @@ window.createMobileProfile=function(T,scene,renderer,sun,forest,mobile,resize){
   else if(o.isGroup&&Math.abs(o.position.y-4.8)<.001&&o.children.length===2&&o.children.every(c=>c.material?.blending===T.AdditiveBlending))effects.push({o,kind:'shaft',n:effects.length});
   else if(o.isMesh&&o.renderOrder===2&&o.material?.isShaderMaterial)effects.push({o,kind:'mist',n:effects.length});
   else if(o.isGroup&&o.parent?.name.startsWith('Orman yaşamı'))effects.push({o,kind:'animal',n:effects.length});
+  else if(o.isMesh&&/Sarmaşık gövdesi|Küçük orman su birikintisi/.test(name)){o.geometry.computeBoundingSphere();const c=o.geometry.boundingSphere.center.clone().applyMatrix4(o.matrixWorld);localMeshes.push({o,x:c.x,z:c.z});}
   if(o.isMesh||o.isPoints){for(const m of (Array.isArray(o.material)?o.material:[o.material]))if(m?.transparent&&m.side===T.DoubleSide)m.forceSinglePass=true;}
  });
  const texMax=renderer.capabilities.getMaxAnisotropy();
  scene.traverse(o=>{if(!o.isMesh)return;for(const m of (Array.isArray(o.material)?o.material:[o.material]))for(const key of ['map','normalMap','roughnessMap','alphaMap'])if(m?.[key])m[key].anisotropy=Math.min(m[key].anisotropy||1,texMax,8);});
  // Same 1024 map over a smaller region improves nearby shadow definition.
- Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9});sun.shadow.camera.updateProjectionMatrix();sun.shadow.autoUpdate=false;sun.shadow.needsUpdate=true;
- function apply(){const p=profiles[level];renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,p.ratio));resize();lastX=lastZ=Infinity;for(const o of motes)o.geometry.setDrawRange(0,Math.max(1,Math.round(o.geometry.attributes.position.count*p.pollen)));}
+ Object.assign(sun.shadow.camera,{left:-7,right:7,top:7,bottom:-7});sun.shadow.camera.updateProjectionMatrix();sun.shadow.autoUpdate=false;sun.shadow.needsUpdate=true;
+ function apply(){const p=profiles[level];renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,p.ratio));resize();lastX=lastZ=Infinity;fxTime=-Infinity;sun.shadow.needsUpdate=true;for(const o of motes)o.geometry.setDrawRange(0,Math.max(1,Math.round(o.geometry.attributes.position.count*p.pollen)));}
  function populate(x,z){const p=profiles[level];if(Math.hypot(x-lastX,z-lastZ)<1.8)return;lastX=x;lastZ=z;
-  for(const {tile,center,r} of woodTiles){const d=Math.hypot(x-center.x,z-center.z);tile.visible=d<p.radius+12+r*.65;tile.castShadow=tile.visible&&d<10+r*.55;}
+  for(const {tile,center,r} of woodTiles){const d=Math.hypot(x-center.x,z-center.z);tile.visible=d<p.radius+8+r*.65;tile.castShadow=level>=2&&tile.visible&&d<9+r*.55;tile.material=level<2?lighter(wood.material):wood.material;tile.receiveShadow=level>=2;}
+  for(const {o,x:xx,z:zz} of localMeshes)o.visible=Math.hypot(x-xx,z-zz)<p.radius+2;
   for(const s of statics){const {o,kind,data,colors,positions,original,lod,originalMaterial,lite,originalReceive}=s;let n=0;o.geometry=(level===3||level===2&&o.name==='Patika kenarı çalıları')?original:lod;o.material=level===3?originalMaterial:lite;o.receiveShadow=level===3?originalReceive:kind==='solid'&&originalReceive;o.castShadow=level===3&&s.cast&&kind==='crown'&&o.name.startsWith('Yakın');const max=kind==='crown'?p.radius+8:kind==='solid'?p.radius+7:kind==='small'?p.radius*.60:p.radius,limit=kind==='solid'?1:p[kind];const out=o.instanceMatrix.array,co=o.instanceColor?.array;
    for(let i=0;i<positions.length;i++){const [xx,zz,h]=positions[i];const d2=(xx-x)**2+(zz-z)**2,near=kind==='flower'&&d2<36?Math.max(limit,.75):limit;if(d2>max*max||h>=near)continue;out.set(data.subarray(i*16,i*16+16),n*16);if(co&&colors)co.set(colors.subarray(i*3,i*3+3),n*3);n++;}
-   o.count=n;o.visible=n>0;o.instanceMatrix.needsUpdate=true;if(co)o.instanceColor.needsUpdate=true;
+   o.count=n;o.visible=n>0;o.instanceMatrix.clearUpdateRanges();o.instanceMatrix.addUpdateRange(0,n*16);o.instanceMatrix.needsUpdate=true;if(co){o.instanceColor.clearUpdateRanges();o.instanceColor.addUpdateRange(0,n*3);o.instanceColor.needsUpdate=true;}
   }
  }
  function tick(t,rawDt,player){const p=profiles[level];populate(player.x,player.z);
-  for(const e of effects){const o=e.o;if(e.kind==='fall'){o.count=Math.round(e.n*p.pollen);continue;}const d=Math.hypot(o.position.x-player.x,o.position.z-player.z),h=hash(e.n,7);o.visible=d<(e.kind==='shaft'?p.radius+4:p.radius-4)&&h<(e.kind==='shaft'?p.shaft:e.kind==='mist'?p.small:p.pollen);}
-  if(t-shadowTime>(level<2?.115:.085)){sun.shadow.needsUpdate=true;shadowTime=t;}
-  if(rawDt>0&&!document.hidden){windowTime+=Math.min(rawDt,.5);frames++;}if(windowTime>=2.5){fps=Math.round(frames/windowTime);windowTime=frames=0;if(mode==='auto'){slow=fps<25?slow+1:0;fast=fps>31?fast+1:0;if(slow>=1&&level>0){level--;slow=fast=0;apply();}else if(fast>=4&&level<3){level++;slow=fast=0;apply();}}}
+  if(t-fxTime>=.12){fxTime=t;for(const e of effects){const o=e.o;if(e.kind==='fall'){o.count=Math.round(e.n*p.pollen);continue;}const d=Math.hypot(o.position.x-player.x,o.position.z-player.z),h=hash(e.n,7);o.visible=d<(e.kind==='shaft'?p.radius+4:p.radius-4)&&h<(e.kind==='shaft'?p.shaft:e.kind==='mist'?p.small:p.pollen);}}
+  // Character-only shadows at the fast levels, with a small local shadow map.
+  if(level<2||t-shadowTime>.05){sun.shadow.needsUpdate=true;shadowTime=t;}
+  if(rawDt>0&&rawDt<.5&&!document.hidden){windowTime+=rawDt;frames++;samples.push(rawDt*1000);}if(windowTime>=2.5){fps=Math.round(frames/windowTime);samples.sort((a,b)=>a-b);p95=Math.round(samples[Math.max(0,Math.ceil(samples.length*.95)-1)]||0);windowTime=frames=0;samples=[];if(mode==='auto'){slow=fps<40||p95>36?slow+1:0;fast=fps>=55&&p95<=22?fast+1:0;if(slow>=2&&level>0){level--;slow=fast=0;lastChange=t;apply();}else if(fast>=5&&level<3&&t-lastChange>15){level++;slow=fast=0;lastChange=t;apply();}}}
  }
- function setMode(v){mode=v;level=v==='smooth'?0:v==='sharp'?3:1;slow=fast=0;apply();}
- apply();return{tick,setMode,label:()=>profiles[level].name+(fps?' · '+fps+' FPS':'')};
+ function setMode(v){mode=v;level=v==='sharp'?3:0;slow=fast=0;windowTime=frames=0;samples=[];apply();}
+ apply();return{tick,setMode,label:()=>profiles[level].name+(fps?' · '+fps+' FPS · %95 kare '+p95+' ms':'')};
 };
