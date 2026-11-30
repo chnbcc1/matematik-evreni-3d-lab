@@ -1,0 +1,196 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#18322c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Matematik Evreni"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><title>Matematik Evreni • Orman Laboratuvarı v0.13a · Test</title><style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#18322c;color:#fff;font:14px system-ui}#world{position:absolute;inset:0;touch-action:none}#world canvas{display:block}#world:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 48%,rgba(11,26,23,.28) 100%)}#hud{position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;background:#15332cde;padding:12px 16px;border:1px solid #87a58b55;border-radius:14px;max-width:70%}h1{font-size:17px;margin:0 0 3px}#status{font-size:12px;color:#d0ddc8}#joy{position:absolute;left:20px;bottom:max(20px,env(safe-area-inset-bottom));width:136px;height:136px;border:2px solid #cadabb66;border-radius:50%;background:#112c25aa;touch-action:none}#knob{position:absolute;left:50%;top:50%;width:51px;height:51px;border:2px solid #d7e6ca;border-radius:50%;background:#abc294;transform:translate(-50%,-50%);pointer-events:none}#actions{position:absolute;bottom:max(20px,env(safe-area-inset-bottom));right:20px;display:grid;gap:8px}button,label.file{border:1px solid #adcdb766;background:#17382ee8;color:#fff;font:600 14px system-ui;padding:12px 16px;border-radius:14px;touch-action:none;user-select:none;cursor:pointer}button:active,button.active{background:#769c58}#setup{position:absolute;inset:0;background:#102920e8;display:grid;place-items:center;padding:20px}#setup article{max-width:470px;padding:24px;border:1px solid #d6bf76;border-radius:18px;background:#173b31;text-align:center}#setup h2{font-size:25px;color:#f5da93;margin:0 0 10px}.files{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:18px 0}.file input{display:none}#start{background:#acc77e;color:#162d20;width:100%}#start:disabled{opacity:.5}#message{font-size:13px;color:#e4d8b0;white-space:pre-wrap;overflow-wrap:anywhere}#top{position:absolute;right:12px;top:max(12px,env(safe-area-inset-top))}@media(max-height:450px){#joy{width:104px;height:104px}#actions{gap:5px}button{padding:9px 12px}#setup article{padding:12px}#setup h2{font-size:20px}}
+#ambience{position:absolute;right:12px;top:max(64px,calc(env(safe-area-inset-top) + 54px));display:grid;gap:5px}#ambience button{padding:7px 10px;font-size:12px} @media(max-height:450px){#ambience{top:47px}#ambience button{padding:5px 8px;font-size:11px}}
+#hud{left:max(12px,env(safe-area-inset-left));max-width:calc(100% - 120px)}#top,#ambience{right:max(12px,env(safe-area-inset-right))}#joy{left:max(20px,env(safe-area-inset-left))}#actions{right:max(20px,env(safe-area-inset-right))}#ambience{display:none;z-index:4;background:#15332cf5;border:1px solid #87a58b66;border-radius:14px;padding:10px;width:min(220px,calc(100vw - 40px));max-height:calc(100dvh - 90px);overflow:auto;touch-action:pan-y}#ambience.open{display:grid}#settings{position:absolute;right:max(12px,env(safe-area-inset-right));top:max(64px,calc(env(safe-area-inset-top) + 54px));padding:9px 12px}#ambience{top:max(108px,calc(env(safe-area-inset-top) + 98px))}#ambience label{font-size:12px;color:#e5ecd7;display:flex;justify-content:space-between;gap:6px;margin-top:5px}#musicVolume{width:100%;accent-color:#c3d99b;touch-action:pan-y;height:32px;margin:0}#setup{z-index:10;padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));overflow:auto}#setup article{max-height:100%;overflow:auto}.files{display:none}.files.manual{display:flex}#hands{display:none}@media(max-height:450px){#hud{padding:7px 10px}#hud h1{font-size:13px}#top{padding:7px 10px}#settings{top:max(47px,calc(env(safe-area-inset-top) + 36px));padding:7px 10px}#ambience{top:max(82px,calc(env(safe-area-inset-top) + 71px));max-height:calc(100dvh - 105px)}#joy{bottom:max(12px,env(safe-area-inset-bottom))}#actions{bottom:max(12px,env(safe-area-inset-bottom))}}@media(max-width:480px){#hud h1{font-size:13px}#hud{padding:8px 10px}#joy{width:116px;height:116px}}
+#world canvas{width:100%;height:100%}#quality{width:100%;padding:8px;background:#17382e;color:white;border:1px solid #adcdb766;border-radius:8px;font:inherit}#qualityInfo{font-size:11px;color:#d0ddc8}
+@media(pointer:coarse){#world:after{display:none}}
+#labOptions{display:grid;gap:7px;margin:10px 0;text-align:left}#labOptions select{width:100%;padding:7px;background:#17382e;color:white;border:1px solid #adcdb766;border-radius:8px}#labReport{font-size:11px;color:#e6e8c8;line-height:1.35}#labAgain{font-size:12px;padding:7px}#setup article{width:min(100%,470px)}
+</style></head><body><div id="world"></div><div id="hud"><h1>Matematik Evreni · Orman Lab v0.13a · Test</h1><div id="status">Karakter testi</div><div id="labReport">Ölçüm hazırlanıyor</div></div><button id="top">Kamera</button><button id="settings" aria-expanded="false" aria-controls="ambience">Ayarlar</button><div id="ambience"><button id="sound" aria-pressed="true">Doğa sesi: açık</button><button id="music" aria-pressed="true">Müzik: açık</button><label for="musicVolume">Müzik sesi <output id="musicPercent">14%</output></label><input id="musicVolume" type="range" min="0" max="100" value="14" step="1" aria-label="Müzik ses seviyesi"><label for="quality" id="qualityLabel">Grafik kalitesi</label><select id="quality"><option value="auto">Otomatik</option><option value="smooth">Akıcı (hafif orman)</option><option value="sharp">Net (ek bitkiler)</option><option value="test">Karakter testi</option></select><div id="qualityInfo" aria-live="off"></div><button id="reflection" aria-pressed="true">Yansıma: açık</button><button id="details" aria-pressed="true">Orman yaşamı: açık</button><button id="labAgain">Test seçenekleri</button></div><div id="joy"><div id="knob"></div></div><div id="actions"><button id="hands" aria-pressed="true" disabled>El: doğal</button><button id="crouch">Eğil</button><button id="jump">↑ Zıpla</button></div><div id="setup"><article><h2>Sinematik orman keşfi</h2><p>Gerçek Erdem ve Çiko GLB modelleri. Patikanın yakın çevresinde serbestçe keşfet. Joystick, yürüme, zıplama ve eğilme. Telefonda yatay kullanım önerilir.</p><div id="labOptions"><label>Karakter modeli <select id="labModel"><option value="balanced">Dengeli · 54.876 üçgen</option><option value="performance">Hafif · 35.918 üçgen</option><option value="original">Orijinal · 99.800 üçgen</option></select></label><label>Orman <select id="labForest"><option value="light">Hafif orman (karşılaştırma)</option><option value="rich">Ayrıntılı orman (referans)</option></select></label></div><div class="files"><label class="file">Erdem GLB<input type="file" id="erdemFile" accept=".glb"></label><label class="file">Çiko GLB<input type="file" id="cikoFile" accept=".glb"></label></div><p id="message">Three.js yükleniyor…</p><button id="start" disabled>Ormana gir</button></article></div><script src="music-data.js"></script><script src="music-player.js"></script><script src="motor.js"></script><script src="forest-art.js"></script><script src="forest.js"></script><script src="forest-life.js"></script><script src="mobile-profile.js"></script><script src="mobile-lite.js"></script><script src="forest-audio.js"></script><script src="lab-perf.js"></script><script>
+(async()=>{
+const $=id=>document.getElementById(id);try{
+if(!window.OrmanMotor)throw Error('motor.js bulunamadı. ZIP dosyasını tamamen çıkarın.');const {THREE,buildForest,GLTFLoader}=window.OrmanMotor;
+const mobile=matchMedia("(pointer: coarse)").matches;const params=new URLSearchParams(location.search),variant=["balanced","performance","original"].includes(params.get("models"))?params.get("models"):"balanced",forestMode=params.get("forest")==="rich"?"rich":"light";$("labModel").value=variant;$("labForest").value=forestMode;function chooseLab(){const u=new URL(location.href);u.searchParams.set("models",$("labModel").value);u.searchParams.set("forest",$("labForest").value);location.href=u.href;} $("labModel").onchange=chooseLab;$("labForest").onchange=chooseLab;$("labAgain").onclick=()=>location.reload();const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.55:1.7));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;$('world').append(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x98a992);scene.fog=new THREE.FogExp2(0x9aa891,.054);const cam=new THREE.PerspectiveCamera(48,1,.05,100);const hemi=new THREE.HemisphereLight(0xe8efe3,0x7f755f,2.25);scene.add(hemi);const sun=new THREE.DirectionalLight(0xffe0b0,2.9);sun.position.set(-9,15,-5);sun.castShadow=true;sun.shadow.mapSize.set(mobile?512:2048,mobile?512:2048);Object.assign(sun.shadow.camera,{left:-13,right:13,top:13,bottom:-13,near:.5,far:42});sun.shadow.bias=-.00026;sun.shadow.normalBias=.020;sun.shadow.camera.updateProjectionMatrix();scene.add(sun,sun.target);const fill=new THREE.DirectionalLight(0xc8d8cc,.58);fill.position.set(7,5,-8);scene.add(fill);
+const forest=window.buildCinematicForest(THREE,scene);
+const woodland=window.createWoodlandDetails(THREE,scene,forest),audio=window.createWoodlandAudio();
+const music=window.createForestMusic();
+let musicOn=music.enabled,musicStarted=false;
+$('musicVolume').value=String(music.volume);$('musicPercent').textContent=music.volume+'%';
+$('musicVolume').oninput=()=>{const n=Number($('musicVolume').value);music.setVolume(n);$('musicPercent').textContent=n+'%';};
+$('settings').onclick=()=>{const open=$('ambience').classList.toggle('open');$('settings').setAttribute('aria-expanded',String(open));};
+let soundOn=true,reflectionOn=!matchMedia('(pointer: coarse)').matches,detailsOn=true;
+function toggleLabel(id,txt,v){$(id).textContent=txt+': '+(v?'açık':'kapalı');$(id).setAttribute('aria-pressed',String(v));}
+woodland.setReflection(reflectionOn);toggleLabel('reflection','Yansıma',reflectionOn);
+$('sound').onclick=async()=>{soundOn=!soundOn;audio.setEnabled(soundOn);if(soundOn)await audio.unlock();toggleLabel('sound','Doğa sesi',soundOn);};
+function syncMusic(){toggleLabel('music','Müzik',musicOn);music.setEnabled(musicOn);if(musicStarted&&musicOn)music.unlock();}
+$('music').onclick=()=>{musicOn=!musicOn;syncMusic();};toggleLabel('music','Müzik',musicOn);
+$('reflection').onclick=()=>{reflectionOn=!reflectionOn;woodland.setReflection(reflectionOn);toggleLabel('reflection','Yansıma',reflectionOn);};
+$('details').onclick=()=>{detailsOn=!detailsOn;if(mobile&&profile.setLife)profile.setLife(detailsOn);else woodland.setEnabled(detailsOn);toggleLabel('details','Orman yaşamı',detailsOn);};
+const characters={};const loader=new GLTFLoader();const player=new THREE.Group(),bird=new THREE.Group();scene.add(player,bird);// Characters cast only the directional light shadow; no duplicate ground discs.
+const angleDiff=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+// Only the morph weight changes; no joint or animation updates are added.
+let relaxedHands=true;
+function setHandPose(){
+ const c=characters.erdem;let found=false;
+ if(c)c.wrapper.traverse(o=>{const i=o.morphTargetDictionary?.RelaxedFingers;if(Number.isInteger(i)&&o.morphTargetInfluences){o.morphTargetInfluences[i]=relaxedHands?1:0;found=true;}});
+ $('hands').disabled=!found;$('hands').textContent=found?(relaxedHands?'El: doğal':'El: orijinal'):'El: özgün model';$('hands').setAttribute('aria-pressed',String(relaxedHands&&found));
+}
+$('hands').addEventListener('click',()=>{relaxedHands=!relaxedHands;setHandPose();});
+function add(kind,g){const root=kind==='erdem'?player:bird;const old=characters[kind];if(old){root.remove(old.wrapper);old.mixer.stopAllAction()}const wrapper=new THREE.Group();wrapper.add(g.scene);if(kind==='erdem')g.scene.traverse(o=>{const i=o.morphTargetDictionary?.RelaxedFingers;if(Number.isInteger(i)&&o.morphTargetInfluences)o.morphTargetInfluences[i]=0;});g.scene.updateMatrixWorld(true);g.scene.traverse(o=>{if(o.isMesh){o.castShadow=!mobile||forestMode==="rich";o.receiveShadow=!mobile||forestMode==="rich";}});const box=new THREE.Box3().setFromObject(g.scene),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());if(!Number.isFinite(size.y)||size.y<.00001)throw Error('Geçersiz model');g.scene.position.set(-center.x,-box.min.y,-center.z);wrapper.scale.setScalar((kind==='erdem'?1.7:.60)/size.y);root.add(wrapper);const mixer=new THREE.AnimationMixer(g.scene);const clips=Object.fromEntries(g.animations.map(a=>[a.name,mixer.clipAction(a)]));const needed=kind==='erdem'?['Idle','Walk','Run','Takeoff','Jump','Land','Crouch','CrouchWalk']:['Fly','Glide','Perch'];if(needed.some(n=>!clips[n])){root.remove(wrapper);throw Error('Hareket klipleri bulunan GLB dosyası gerekli: '+needed.join(', '))}
+const bones={};g.scene.traverse(o=>{if(o.isBone)bones[o.name]=o});
+const rest={};for(const [n,b] of Object.entries(bones))rest[n]={x:b.rotation.x,y:b.rotation.y,z:b.rotation.z};
+characters[kind]={wrapper,mixer,clips,active:null,bones,rest};state(kind,kind==='erdem'?'Idle':'Fly',0);if(kind==='erdem')setHandPose();refresh()}
+function state(k,n,fade=.16){const c=characters[k];if(!c||c.active===n)return;const a=c.clips[n],prev=c.active&&c.clips[c.active];if(!a)return;
+const locomotion=['Walk','Run','CrouchWalk'];const phase=prev&&locomotion.includes(c.active)&&locomotion.includes(n)?(prev.time/prev.getClip().duration)%1:0;
+const once=['Takeoff','Jump','Land'].includes(n);a.reset().setEffectiveTimeScale(1).setEffectiveWeight(1);a.setLoop(once?THREE.LoopOnce:THREE.LoopRepeat,once?1:Infinity);a.clampWhenFinished=once;a.time=phase*a.getClip().duration;a.play();
+for(const other of Object.values(c.clips))if(other!==a&&other!==prev)other.stop();if(prev){if(fade)prev.crossFadeTo(a,fade,false);else prev.stop()}c.active=n;}
+function refresh(){let h=!!characters.erdem,b=!!characters.ciko;$('message').textContent='Erdem: '+(h?'hazır':'GLB seç')+' | Çiko: '+(b?'hazır':'GLB seç');$('start').disabled=!(h&&b)}
+for(let n of ['erdem','ciko']){$(n+'File').onchange=async e=>{try{let f=e.target.files[0];if(f)add(n,await loader.parseAsync(await f.arrayBuffer(),''))}catch(err){$('message').textContent=err.message}}}
+refresh();
+async function originalBytes(n){if(!window.OrmanModels?.[n])await new Promise((resolve,reject)=>{const tag=document.createElement('script');tag.src=n+'.data.js';tag.onload=resolve;tag.onerror=()=>reject(Error(n+' model dosyası eksik'));document.head.append(tag);});const raw=atob(window.OrmanModels[n]),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);delete window.OrmanModels[n];return bytes.buffer;}
+(async()=>{for(const n of ['erdem','ciko']){try{let bytes;if(variant==='original')bytes=await originalBytes(n);else {const res=await fetch('mobile-assets/'+n+'-'+variant+'.glb');if(!res.ok)throw Error('Model HTTP '+res.status);bytes=await res.arrayBuffer();}const g=await loader.parseAsync(bytes,'');if(!characters[n])add(n,g);}catch(e){document.querySelector('.files').classList.add('manual');$('message').textContent='Model yüklenemedi: '+e.message+' — GLB dosyasını elle seçebilirsiniz.';console.error(e);}}if(characters.erdem&&characters.ciko){try{await renderer.compileAsync(scene,cam);}catch(e){console.warn('Ön derleme',e);}refresh();}})();
+let active=false,crouching=false,vy=0,jumpY=0,theta=0,view=0,jo=[0,0],jid=null,keys={},stage='ground',stageTime=0,speedX=0,speedZ=0;
+const JUMP={prep:.38,air:.96,land:.50,height:.86,speed:2.12};
+let jumpDX=0,jumpDZ=1,jumpStartSpeed=0;
+function jumpHeight(t){const u=clamp(t/JUMP.air,0,1);return 4*JUMP.height*u*(1-u);}
+function jumpPrepSpeed(t,start){const u=clamp((t/JUMP.prep-.58)/.42,0,1);return start+(JUMP.speed-start)*u*u*(3-2*u);}
+function jumpClip(name,fade,duration){state('erdem',name,fade);characters.erdem?.clips[name]?.setDuration(duration);}
+$('start').onclick=()=>{active=true;$('setup').style.display='none';if(soundOn)audio.unlock();musicStarted=true;syncMusic();};function jump(){if(!active||stage!=='ground'||crouching)return;
+ const x=jo[0]+(+!!keys.KeyD)-(+!!keys.KeyA),z=jo[1]+(+!!keys.KeyS)-(+!!keys.KeyW),m=Math.hypot(x,z);
+ // Direction is captured at jump press. With no input, jump in the direction Erdem faces.
+ jumpDX=m>.09?x/m:Math.sin(player.rotation.y);jumpDZ=m>.09?z/m:Math.cos(player.rotation.y);
+ jumpStartSpeed=clamp(speedX*jumpDX+speedZ*jumpDZ,0,1.44);
+ stage='takeoff';stageTime=0;jumpClip('Takeoff',.13,JUMP.prep);
+}function crouch(){if(!active||stage!=='ground')return;crouching=!crouching;$('crouch').classList.toggle('active',crouching)}function action(id,f){$(id).addEventListener('pointerdown',e=>{e.preventDefault();f()});$(id).addEventListener('click',e=>{if(e.detail===0&&!e.pointerType)f()})}action('jump',jump);action('crouch',crouch);action('top',()=>view=(view+1)%3);
+const joy=$('joy');function moveJoy(e){const r=joy.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,m=r.width*.34,l=Math.max(m,Math.hypot(x,y));jo=[x/l,y/l];$('knob').style.transform='translate(calc(-50% + '+jo[0]*m+'px),calc(-50% + '+jo[1]*m+'px))'}joy.onpointerdown=e=>{if(jid!==null)return;e.preventDefault();jid=e.pointerId;joy.setPointerCapture(jid);moveJoy(e)};joy.onpointermove=e=>{if(e.pointerId===jid)moveJoy(e)};function clear(e){if(e&&e.pointerId!==jid)return;jid=null;jo=[0,0];$('knob').style.transform='translate(-50%,-50%)'}joy.onpointerup=joy.onpointercancel=joy.onlostpointercapture=clear;window.addEventListener('blur',()=>{keys={};clear()});window.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Space'){e.preventDefault();if(!e.repeat)jump()}if(e.code==='KeyC'&&!e.repeat)crouch()});window.addEventListener('keyup',e=>keys[e.code]=false);
+function resize(){const w=$('world').clientWidth||innerWidth,h=$('world').clientHeight||innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=mobile&&w<h?54:48;cam.updateProjectionMatrix()}addEventListener('resize',resize);window.visualViewport?.addEventListener('resize',resize);resize();const profile=mobile&&forestMode==="light"?window.createLiteForest(THREE,scene,renderer,sun,forest,player,bird,resize):window.createMobileProfile(THREE,scene,renderer,sun,forest,mobile,resize);const labPerf=window.createLabPerf(renderer,$("labReport"),variant,forestMode);if(mobile){woodland.setEnabled(false);woodland.setReflection(false);$("reflection").hidden=true;}if(mobile){let q='auto';try{q=localStorage.getItem('orman-quality')||'auto'}catch(e){}if(!['auto','smooth','sharp','test'].includes(q))q='auto';if(forestMode==='rich'){q='smooth';$('quality').querySelector('option[value=test]').remove();}$('quality').value=q;profile.setMode(q);$('quality').onchange=()=>{const v=$('quality').value;profile.setMode(v);try{localStorage.setItem('orman-quality',v)}catch(e){}};}else{$('quality').hidden=true;$('qualityLabel').hidden=true;}cam.position.set(0,2.85,5.6);const clock=new THREE.Clock(),target=new THREE.Vector3(),desired=new THREE.Vector3();
+// Height is relative to Erdem facing, not camera. Jump altitude is intentionally ignored.
+let flightReady=false;
+// Random altitude goals along unwrapped orbital phase, not relative to the hero or camera.
+// Quintic interpolation makes altitude, slope and acceleration continuous at every waypoint.
+function createAltitudeCurve(rng=Math.random){
+ const knots=[{p:0,y:1.45}];let high=rng()<.5;
+ function ensure(p){while(knots[knots.length-1].p<p){
+   const last=knots[knots.length-1];
+   const y=high?1.78+.30*rng():.94+.32*rng();
+   knots.push({p:last.p+1.55+2.05*rng(),y});high=!high;
+ }}
+ return function(p){if(p<=0)return knots[0].y;ensure(p);let lo=0,hi=knots.length-1;
+   while(hi-lo>1){const mid=(lo+hi)>>1;if(knots[mid].p<=p)lo=mid;else hi=mid;}
+   const a=knots[lo],b=knots[hi],u=(p-a.p)/(b.p-a.p),w=u*u*u*(10+u*(-15+6*u));
+   return a.y+(b.y-a.y)*w;
+ };
+}
+const flightHeight=createAltitudeCurve();
+function flightPoint(phase){
+ const radius=1.26 + .12*Math.sin(.43*phase+.6) + .06*Math.sin(1.11*phase+1.7);
+ const x=(radius+.06*Math.sin(.7*phase))*Math.sin(phase);
+ const z=(radius-.08+.03*Math.cos(.5*phase))*Math.cos(phase);
+ return [x,flightHeight(phase),z];
+}
+function flightStep(phase,dt){
+ const h=.002,a=flightPoint(phase-h),b=flightPoint(phase+h);
+ const derivative=Math.hypot(...b.map((v,i)=>(v-a[i])/(2*h)));
+ return phase+1.14*dt/Math.max(.5,derivative);
+}
+function poseCiko(){
+ const c=characters.ciko;if(!c)return;const b=c.bones,r=c.rest,glide=(c.active==='Glide');
+ if(b.Foot_L){b.Foot_L.rotation.x=r.Foot_L.x-(glide?.52:.82);b.Foot_L.rotation.y=r.Foot_L.y-.05;b.Foot_L.rotation.z=r.Foot_L.z+.07;}
+ if(b.Foot_R){b.Foot_R.rotation.x=r.Foot_R.x-(glide?.52:.82);b.Foot_R.rotation.y=r.Foot_R.y+.05;b.Foot_R.rotation.z=r.Foot_R.z-.07;}
+ if(b.Tail){b.Tail.rotation.x=r.Tail.x+(glide?.18:.09);}
+ if(b.Head){b.Head.rotation.x=r.Head.x-(glide?.04:.08);}
+}
+function updateFlight(dt){
+ // Flight altitude is independent of facing, camera and jumpY.
+ theta=flightStep(theta,dt);
+ const p=flightPoint(theta),n=flightPoint(theta+.012),a=flightPoint(theta-.012);
+ bird.position.set(player.position.x+p[0],p[1],player.position.z+p[2]);
+ const dx=n[0]-a[0],dy=n[1]-a[1],dz=n[2]-a[2];
+ const yaw=Math.atan2(dx,dz);
+ const flightPitch=characters.ciko?.active==='Glide' ? -.22 : -.34;
+ const pitch=clamp(flightPitch-Math.atan2(dy,Math.hypot(dx,dz))*.18,-.48,-.08);
+ const bank=clamp(-dx*.10,-.14,.14);
+ if(!flightReady){bird.rotation.y=yaw;bird.rotation.x=pitch;bird.rotation.z=bank;flightReady=true;}
+ else {
+   bird.rotation.y+=angleDiff(yaw,bird.rotation.y)*(1-Math.exp(-dt*8));
+   bird.rotation.x+=(pitch-bird.rotation.x)*(1-Math.exp(-dt*4.6));
+   bird.rotation.z+=(bank-bird.rotation.z)*(1-Math.exp(-dt*4.6));
+ }
+}
+// Apply only the previously accepted foot correction. Arm and wrist transforms
+// belong exclusively to the AnimationMixer, with no frame-wise additions.
+function alignFeet(actual){
+ const c=characters.erdem;if(!c)return;const b=c.bones,r=c.rest,active=c.active||'Idle';
+ const loco=active==='Walk'||active==='Run'||active==='CrouchWalk';
+ const t=clock.elapsedTime;
+ const moveAmt=clamp(actual/.95,0,1);
+ const amount=loco?moveAmt:0.25+.15*Math.sin(t*1.6);
+ if(b.Foot_L){b.Foot_L.rotation.y=r.Foot_L.y+0.08*amount;b.Foot_L.rotation.z=r.Foot_L.z-0.03*amount;}
+ if(b.Foot_R){b.Foot_R.rotation.y=r.Foot_R.y-0.08*amount;b.Foot_R.rotation.z=r.Foot_R.z+0.03*amount;}
+}
+// Keep the last facing direction while stationary; follow intended travel only.
+// A bounded shortest-arc turn cannot overshoot or accumulate full rotations.
+function updateFacing(yaw,x,z,m,actual,dt){
+ if(m<.09||actual<=.035||dt<=0)return yaw;
+ const targetYaw=Math.atan2(x,z),diff=angleDiff(targetYaw,yaw);
+ if(Math.abs(diff)<.001)return targetYaw;
+ const step=Math.sign(diff)*Math.min(Math.abs(diff)*(1-Math.exp(-dt*10)),dt*5.5);
+ return angleDiff(yaw+step,0);
+}
+
+let lastEnvironment=-Infinity,qualityShown="";
+renderer.setAnimationLoop(()=>{const frameStart=performance.now();
+ const rawDt=clock.getDelta(),elapsed=Math.min(rawDt,.12),steps=Math.max(1,Math.ceil(elapsed/.05)),dt=elapsed/steps;
+ let frameActual=0;
+ for(let step=0;step<steps;step++){
+ if(active){
+  let x=jo[0]+(+!!keys.KeyD)-(+!!keys.KeyA),z=jo[1]+(+!!keys.KeyS)-(+!!keys.KeyW),len=Math.hypot(x,z)||1,m=Math.min(1,Math.hypot(x,z));
+  if(m<.09)m=0;
+  // Match travel speed to stride length; accelerate/brake instead of snapping.
+  const fullSpeed=crouching?.53:1.44;
+  const strength=m===0?0:(crouching?Math.max(.50,m):Math.max(.45,m));
+  const goalX=x/len*strength*fullSpeed,goalZ=z/len*strength*fullSpeed,k=1-Math.exp(-dt*(m?8:13));
+  if(stage==='takeoff'){
+   const sp=jumpPrepSpeed(stageTime+dt*.5,jumpStartSpeed);speedX=jumpDX*sp;speedZ=jumpDZ*sp;
+  }else if(stage==='air'){
+   speedX=jumpDX*JUMP.speed;speedZ=jumpDZ*JUMP.speed;
+  }else{
+   speedX+=(goalX-speedX)*k;speedZ+=(goalZ-speedZ)*k;
+  }
+  let v=Math.hypot(speedX,speedZ);
+  if(stage==='ground'&&!m&&v<.035){speedX=0;speedZ=0;v=0;}
+  const ox=player.position.x,oz=player.position.z;const [nx,nz]=forest.resolve(ox,oz,ox+speedX*dt,oz+speedZ*dt,jumpY);player.position.x=nx;player.position.z=nz;
+  const actual=dt>0?Math.hypot(player.position.x-ox,player.position.z-oz)/dt:0;
+  if(stage==='takeoff'||stage==='air')player.rotation.y=updateFacing(player.rotation.y,jumpDX,jumpDZ,1,Math.max(actual,.04),dt);
+  else player.rotation.y=updateFacing(player.rotation.y,x,z,m,actual,dt);
+  stageTime+=dt;
+  // Slower anticipation and landing, longer ballistic arc, and blended animation transitions.
+  if(stage==='takeoff'){jumpY=0;if(stageTime>=JUMP.prep){stage='air';stageTime-=JUMP.prep;jumpY=jumpHeight(stageTime);jumpClip('Jump',.13,JUMP.air);}}
+  else if(stage==='air'){jumpY=jumpHeight(stageTime);if(stageTime>=JUMP.air){jumpY=0;stage='land';stageTime-=JUMP.air;jumpClip('Land',.14,JUMP.land);}}
+  else if(stage==='land'&&stageTime>=JUMP.land){stage='ground';stageTime=0;}
+  player.position.y=jumpY;
+  if(stage==='ground'){
+   const name=crouching?(actual>.07?'CrouchWalk':'Crouch'):actual<.065?'Idle':'Walk';state('erdem',name,.18);
+   const a=characters.erdem?.clips[name];if(a&&['Walk','CrouchWalk'].includes(name)){const nominal={Walk:.82,CrouchWalk:.48}[name];a.setEffectiveTimeScale(THREE.MathUtils.clamp(actual/nominal,.28,name==='Walk'?1.80:1.40));}
+  }
+  frameActual=actual;
+ }
+ }
+ if(active){
+  // Alternate powered flight and short glides, with a crossfade.
+  const flightCycle=clock.elapsedTime%5.7;
+  state('ciko',flightCycle<4.35?'Fly':'Glide',.28);
+  for(const c of Object.values(characters))c.mixer.update(elapsed);
+  audio.update();
+  alignFeet(frameActual);
+  poseCiko();
+  const az=[0,Math.PI/2,Math.PI][view];
+  updateFlight(elapsed);
+  const statusText=({Idle:'Bekleme',Walk:'Yürüme',Crouch:'Eğilme',CrouchWalk:'Eğilerek yürüme',Takeoff:'Sıçrama hazırlığı',Jump:'Zıplama',Land:'İniş'}[characters.erdem?.active]||'')+' · Çiko: '+(characters.ciko?.active==='Glide'?'Süzülme':'Yükselerek uçuş');if($('status').textContent!==statusText)$('status').textContent=statusText;
+  target.set(player.position.x,1.05,player.position.z);desired.set(target.x+Math.sin(az)*5.6,target.y+1.80,target.z+Math.cos(az)*5.6);desired.lerp(target,1-forest.cameraDistance(target,desired));cam.position.lerp(desired,1-Math.exp(-elapsed*9));cam.lookAt(target);
+ } else { const az=[0,Math.PI/2,Math.PI][view]; target.set(player.position.x,1.05,player.position.z);desired.set(target.x+Math.sin(az)*5.6,target.y+1.80,target.z+Math.cos(az)*5.6);desired.lerp(target,1-forest.cameraDistance(target,desired));cam.position.lerp(desired,1-Math.exp(-elapsed*9));cam.lookAt(target);}sun.target.position.set(player.position.x,0,player.position.z);sun.position.set(player.position.x-9,14,player.position.z-5);if(!mobile||forestMode==="rich"){forest.update(clock.elapsedTime);if(!mobile)woodland.update(clock.elapsedTime,cam);lastEnvironment=clock.elapsedTime;}profile.tick(clock.elapsedTime,rawDt,player.position);const qualityText=profile.label();if(qualityShown!==qualityText){qualityShown=qualityText;$('qualityInfo').textContent=qualityText;}if(active&&!mobile)woodland.reflect(renderer,cam,clock.elapsedTime);labPerf.begin();renderer.render(scene,cam);labPerf.end(rawDt,performance.now()-frameStart,active);
+});
+}catch(e){$('message').textContent='Motor açılamadı: '+e.message+' (WebGL ve tüm paket dosyaları gerekli)';}
+})();
+</script></body></html>
