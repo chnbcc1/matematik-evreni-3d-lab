@@ -41,12 +41,57 @@ window.createLiteForest=function(T,scene,renderer,sun,forest,player,bird,resize)
  const shadowGeo=new T.PlaneGeometry(1,1);shadowGeo.rotateX(-Math.PI/2);const shadows=[player,bird].map(o=>{const m=new T.Mesh(shadowGeo,new T.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1}));scene.add(m);return {o,m};});
  for(let i=0;i<shafts.length;i+=5){const o=shafts[i];if(o.children.length>1)o.remove(o.children[1]);life.add(o);}
  for(const p of polens){const a=p.geometry.attributes.position,original=a.array.slice(),n=Math.min(34,a.count);p.geometry.setDrawRange(0,n);p.frustumCulled=false;life.add(p);p.userData.mobileOriginal=original;p.userData.mobileCount=n;}
+ // Local decoration streaming: fixed buffers, nearest-first prefetch and a small write budget.
+ // Large trees and collision rocks remain present, so gameplay never depends on visual streaming.
+ const stream=[],cameraXZ={value:new T.Vector2()},qualityBlend={value:0},streamTime={value:0};
+ function installFade(m,extra,near,far,streamed=false){
+  const mat=m.material.clone(),nearU={value:near},farU={value:far},extraU={value:extra?1:0};
+  mat.onBeforeCompile=shader=>{
+   Object.assign(shader.uniforms,{forestFocus:cameraXZ,forestQuality:qualityBlend,forestNear:nearU,forestFar:farU,forestExtra:extraU,forestClock:streamTime});
+   shader.vertexShader='uniform vec2 forestFocus; uniform float forestQuality,forestNear,forestFar,forestExtra,forestClock;\n'+(streamed?'attribute float forestBirth;\n':'')+shader.vertexShader;
+   shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+   #ifdef USE_INSTANCING
+     float fd=distance(instanceMatrix[3].xz,forestFocus);
+     float fv=(1.0-smoothstep(forestNear,forestFar,fd))*mix(1.0,forestQuality,forestExtra);
+     transformed*=fv${streamed?'*smoothstep(0.0,0.48,forestClock-forestBirth)':''};
+   #endif`);
+  };
+  mat.customProgramCacheKey=()=> streamed?'forest-stream-v2-birth':'forest-stream-v2';m.material=mat;
+ }
+ // The buffers are reserved once; no new meshes or textures are allocated during walking.
+ for(const m of [...root.children,...extras.children]){
+  if(!m.isInstancedMesh)continue;
+  const extra=m.parent===extras,flower=/çiçek/i.test(m.name),plant=/bitki/i.test(m.name),small=/Mantar|kuru yaprak/i.test(m.name),crown=/taçlar|iğne yapraklar/i.test(m.name);
+  if(crown&&extra){installFade(m,true,25,38);continue;}
+  if(!flower&&!plant&&!small)continue;
+  const near=small?6.5:9,far=small?11.5:15,enter=far+4,exit=enter+3;
+  m.geometry=m.geometry.clone();const birth=new T.InstancedBufferAttribute(new Float32Array(m.count).fill(-10),1);birth.setUsage(T.DynamicDrawUsage);m.geometry.setAttribute('forestBirth',birth);installFade(m,extra,near,far,true);
+  const data=m.instanceMatrix.array.slice(),colors=m.instanceColor?.array.slice()||null,total=m.count;
+  const cells=new Map(),items=[],slots=new Int32Array(total).fill(-1),active=[];
+  for(let i=0;i<total;i++){const x=data[i*16+12],z=data[i*16+14],key=Math.floor(x/4)+','+Math.floor(z/4);items.push({x,z});if(!cells.has(key))cells.set(key,[]);cells.get(key).push(i);}
+  m.count=0;m.visible=false;m.frustumCulled=false;m.instanceMatrix.setUsage(T.DynamicDrawUsage);if(m.instanceColor)m.instanceColor.setUsage(T.DynamicDrawUsage);
+  stream.push({m,data,colors,items,cells,slots,active,extra,enter,exit,far,birth});
+ }
+ function write(b,slot,id){const {m,data,colors}=b,arr=m.instanceMatrix.array;arr.set(data.subarray(id*16,id*16+16),slot*16);m.instanceMatrix.addUpdateRange(slot*16,16);m.instanceMatrix.needsUpdate=true;if(colors&&m.instanceColor){m.instanceColor.array.set(colors.subarray(id*3,id*3+3),slot*3);m.instanceColor.addUpdateRange(slot*3,3);m.instanceColor.needsUpdate=true;}}
+ function add(b,id,when=streamTime.value){if(b.slots[id]!==-1)return false;const slot=b.active.length;b.active.push(id);b.slots[id]=slot;write(b,slot,id);b.birth.setX(slot,when);b.birth.addUpdateRange(slot,1);b.birth.needsUpdate=true;b.m.count=b.active.length;b.m.visible=true;return true;}
+ function remove(b,id){const slot=b.slots[id];if(slot<0)return false;const last=b.active.pop();b.slots[id]=-1;if(last!==id){b.active[slot]=last;b.slots[last]=slot;write(b,slot,last);b.birth.setX(slot,b.birth.getX(b.active.length));b.birth.addUpdateRange(slot,1);b.birth.needsUpdate=true;}b.m.count=b.active.length;b.m.visible=b.active.length>0;return true;}
+ let addQueue=[],dropQueue=[],lastScan=-Infinity,scanX=Infinity,scanZ=Infinity,blend=0,streamOps=0,maxOps=0;
+ function scan(x,z,allowExtras){addQueue=[];dropQueue=[];for(const b of stream){const enable=!b.extra||allowExtras,rr=b.enter,limit=b.exit*b.exit;
+  for(const id of b.active){const p=b.items[id],dd=(p.x-x)**2+(p.z-z)**2;if(dd>limit||(!enable&&blend<.001))dropQueue.push({b,id,dd});}
+  if(!enable)continue;
+  for(let iz=Math.floor((z-rr)/4);iz<=Math.floor((z+rr)/4);iz++)for(let ix=Math.floor((x-rr)/4);ix<=Math.floor((x+rr)/4);ix++)for(const id of b.cells.get(ix+','+iz)||[]){if(b.slots[id]>=0)continue;const p=b.items[id],dd=(p.x-x)**2+(p.z-z)**2;if(dd<=rr*rr)addQueue.push({b,id,dd});}
+ }
+ addQueue.sort((a,b)=>b.dd-a.dd);dropQueue.sort((a,b)=>a.dd-b.dd);scanX=x;scanZ=z;}
+ function work(x,z,budget){let n=0;while(n<budget&&(addQueue.length||dropQueue.length)){const q=addQueue.length?addQueue.pop():dropQueue.pop();const p=q.b.items[q.id],dd=(p.x-x)**2+(p.z-z)**2;if(q.b.slots[q.id]<0){if(dd<=q.b.enter*q.b.enter&&(!q.b.extra||full))add(q.b,q.id);}else if(dd>q.b.exit*q.b.exit||(q.b.extra&&!full&&blend<.001))remove(q.b,q.id);n++;}streamOps=n;maxOps=Math.max(maxOps,n);}
+ // Warm the initial area before animation starts; all later additions are throttled.
+ function warm(){const x=player.position.x,z=player.position.z;scan(x,z,false);while(addQueue.length){const q=addQueue.pop();add(q.b,q.id,-10);}cameraXZ.value.set(x,z);}
+ warm();
  let mode='auto',full=false,test=false,lifeOn=true,lastFx=-Infinity,windowTime=0,frames=0,samples=[],fps=0,p95=0,fast=0,slow=0,lastChange=-Infinity,triangles=0,draws=0;
- function apply(){root.visible=!test;extras.visible=full;life.visible=lifeOn&&!test;renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,mode==='sharp'?1.65:1.3));resize();}
+ let appliedRatio=0;function apply(){root.visible=!test;extras.visible=true;life.visible=lifeOn&&!test;lastScan=-Infinity;const ratio=Math.min(window.devicePixelRatio||1,mode==='sharp'?1.65:1.3);if(ratio!==appliedRatio){appliedRatio=ratio;renderer.setPixelRatio(ratio);resize();}}
  function setMode(v){mode=v;test=v==='test';full=v==='sharp';windowTime=frames=0;samples=[];fps=p95=0;fast=slow=0;apply();}
  function setLife(v){lifeOn=v;life.visible=v&&!test;}
- function tick(t,rawDt){for(let i=0;i<shadows.length;i++){const {o,m}=shadows[i];const y=forest.terrain(o.position.x,o.position.z);m.position.set(o.position.x,y+.024,o.position.z);const altitude=Math.max(0,o.position.y-y),s=i===0?.92+altitude*.34:.64+altitude*.15;m.scale.set(s,1,s*.8);m.material.opacity=i===0?.90/(1+altitude*.7):.60/(1+altitude*.35);}
+ function tick(t,rawDt){streamTime.value=t;const x=player.position.x,z=player.position.z;cameraXZ.value.set(x,z);const dt=Math.min(.10,Math.max(0,rawDt||0));blend+=(Number(full)-blend)*Math.min(1,dt*3.2);if(blend<.001&&!full)blend=0;qualityBlend.value=blend;for(const m of extras.children){if(!stream.some(b=>b.m===m))m.visible=full||blend>.001;}if(!test){if(t-lastScan>.30&&(Math.hypot(x-scanX,z-scanZ)>.65||t-lastScan>1.1)){scan(x,z,full);lastScan=t;}work(x,z,rawDt>0.025?4:10);}for(let i=0;i<shadows.length;i++){const {o,m}=shadows[i];const y=forest.terrain(o.position.x,o.position.z);m.position.set(o.position.x,y+.024,o.position.z);const altitude=Math.max(0,o.position.y-y),s=i===0?.92+altitude*.34:.64+altitude*.15;m.scale.set(s,1,s*.8);m.material.opacity=i===0?.90/(1+altitude*.7):.60/(1+altitude*.35);}
  if(life.visible&&t-lastFx>.065){lastFx=t;for(const o of life.children){if(!o.isPoints){o.visible=Math.abs(o.position.z-player.position.z)<14;continue;}const a=o.geometry.attributes.position,b=o.userData.mobileOriginal,n=o.userData.mobileCount;for(let i=0;i<n;i++){const k=i*3;a.setXYZ(i,b[k]+Math.sin(t*.42+i)*.19,b[k+1]+Math.sin(t*.35+i*.8)*.15,b[k+2]+Math.cos(t*.35+i)*.18);}a.needsUpdate=true;}}
  if(rawDt>0&&rawDt<1&&!document.hidden){windowTime+=rawDt;frames++;samples.push(rawDt*1000);}if(windowTime>=2.5){fps=Math.round(frames/windowTime);samples.sort((a,b)=>a-b);p95=Math.round(samples[Math.max(0,Math.ceil(samples.length*.95)-1)]||0);triangles=renderer.info.render.triangles;draws=renderer.info.render.calls;windowTime=frames=0;samples=[];if(mode==='auto'){fast=fps>=55&&p95<=22?fast+1:0;slow=fps<43||p95>35?slow+1:0;if(full&&slow>=1){full=false;lastChange=t;slow=fast=0;apply();}else if(!full&&fast>=5&&t-lastChange>20){full=true;lastChange=t;slow=fast=0;apply();}}}}
- apply();return {tick,setMode,setLife,label:()=> (test?'Karakter testi':full?'Net':'Akıcı')+(fps?' · '+fps+' FPS · %95 '+p95+' ms · '+Math.round(triangles/1000)+' bin üçgen · '+draws+' çizim':'')};
+ apply();return {tick,setMode,setLife,streamStats:()=>({active:stream.reduce((n,b)=>n+b.active.length,0),total:stream.reduce((n,b)=>n+b.items.length,0),pending:addQueue.length+dropQueue.length,lastOps:streamOps,maxOps,blend}),label:()=> (test?'Karakter testi':full?'Net':'Akıcı')+(fps?' · '+fps+' FPS · %95 '+p95+' ms · '+Math.round(triangles/1000)+' bin üçgen · '+draws+' çizim':'')};
 };

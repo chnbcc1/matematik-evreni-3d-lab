@@ -45,7 +45,7 @@
   "gateTests": 82,
   "cross": 2,
   "maxOut": 0,
-  "version": "0.12q",
+  "version": "0.12s",
   "character_models_identical": true,
   "game_code_identical_except_version": false,
   "static_forest_instanced_placement_identical": true,
@@ -135,5 +135,15 @@
     "gate_tests": 82,
     "desktop_geometry_unchanged": true,
     "real_device_fps_test": false
+  },
+  "mobile_streaming": {
+    "spatial_cell_m": 4,
+    "plant_full_distance_m": 9,
+    "plant_fade_end_m": 15,
+    "plant_prefetch_m": 19,
+    "plant_retire_m": 22,
+    "max_ops_per_frame": 10,
+    "slow_frame_max_ops": 4,
+    "real_device_test": false
   }
 }
